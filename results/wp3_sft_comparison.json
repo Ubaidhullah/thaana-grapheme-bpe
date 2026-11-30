@@ -1,0 +1,175 @@
+{
+  "runs": [
+    {
+      "model_tag": "gemma3_270m",
+      "mode": "eval_only",
+      "steps_completed": 0,
+      "sec_per_step": 0.0,
+      "mean_seq_tokens": 0.0,
+      "val_nll": 4.5881,
+      "bits_per_byte": 2.164,
+      "protocol_a_unpenalized": {
+        "greedy_loop_rate_pct": 17.5,
+        "en_dv_chrf_pp": 11.76,
+        "qa_dhivehi_norm_f1": 14.84,
+        "u_fffd_pct": 0.7,
+        "foreign_indic_bleed_pct": 41.2,
+        "orphaned_fili_pct": 0.07
+      },
+      "protocol_b_ngram_blocked": {
+        "greedy_loop_rate_pct": 0.0,
+        "en_dv_chrf_pp": 9.99,
+        "qa_dhivehi_norm_f1": 4.76,
+        "u_fffd_pct": 1.0,
+        "foreign_indic_bleed_pct": 45.3,
+        "orphaned_fili_pct": 0.13
+      },
+      "label": "Gemma-3-270M-dhivehi-ctx (Zero-Shot)"
+    },
+    {
+      "model_tag": "qwen3b",
+      "mode": "M0-SFT",
+      "steps_completed": 1500,
+      "initial_loss": 1.9831,
+      "final_loss": 0.4323,
+      "train_wall_sec": 15168.0,
+      "sec_per_step": 10.112,
+      "mean_seq_tokens": 390.05,
+      "val_nll": 0.7121,
+      "bits_per_byte": 0.658,
+      "protocol_a_unpenalized": {
+        "greedy_loop_rate_pct": 97.4,
+        "en_dv_chrf_pp": 1.01,
+        "qa_dhivehi_norm_f1": 0.31,
+        "u_fffd_pct": 100.0,
+        "foreign_indic_bleed_pct": 10.3,
+        "orphaned_fili_pct": 0.0
+      },
+      "protocol_b_ngram_blocked": {
+        "greedy_loop_rate_pct": 0.3,
+        "en_dv_chrf_pp": 1.75,
+        "qa_dhivehi_norm_f1": 0.44,
+        "u_fffd_pct": 100.0,
+        "foreign_indic_bleed_pct": 76.6,
+        "orphaned_fili_pct": 0.0
+      },
+      "label": "Qwen2.5-3B-Instruct M0-SFT (Vanilla UTF-8)"
+    },
+    {
+      "model_tag": "qwen3b",
+      "mode": "M5-SFT",
+      "steps_completed": 1500,
+      "initial_loss": 7.5078,
+      "final_loss": 2.6748,
+      "train_wall_sec": 9952.3,
+      "sec_per_step": 6.635,
+      "mean_seq_tokens": 190.37,
+      "val_nll": 5.1489,
+      "bits_per_byte": 0.775,
+      "protocol_a_unpenalized": {
+        "greedy_loop_rate_pct": 14.3,
+        "en_dv_chrf_pp": 26.74,
+        "qa_dhivehi_norm_f1": 40.19,
+        "u_fffd_pct": 0.3,
+        "foreign_indic_bleed_pct": 47.3,
+        "orphaned_fili_pct": 0.04
+      },
+      "protocol_b_ngram_blocked": {
+        "greedy_loop_rate_pct": 0.0,
+        "en_dv_chrf_pp": 30.02,
+        "qa_dhivehi_norm_f1": 39.09,
+        "u_fffd_pct": 0.3,
+        "foreign_indic_bleed_pct": 51.6,
+        "orphaned_fili_pct": 0.01
+      },
+      "label": "Qwen2.5-3B-Instruct M5-SFT (Thaana-MorphBPE + FOCUS)"
+    },
+    {
+      "model_tag": "gemma2b",
+      "mode": "M0-SFT",
+      "steps_completed": 1500,
+      "initial_loss": 2.1932,
+      "final_loss": 0.3933,
+      "train_wall_sec": 6099.5,
+      "sec_per_step": 4.066,
+      "mean_seq_tokens": 351.81,
+      "val_nll": 3.2751,
+      "bits_per_byte": 2.285,
+      "protocol_a_unpenalized": {
+        "greedy_loop_rate_pct": 38.0,
+        "en_dv_chrf_pp": 29.51,
+        "qa_dhivehi_norm_f1": 16.04,
+        "u_fffd_pct": 3.6,
+        "foreign_indic_bleed_pct": 20.8,
+        "orphaned_fili_pct": 0.15
+      },
+      "protocol_b_ngram_blocked": {
+        "greedy_loop_rate_pct": 0.0,
+        "en_dv_chrf_pp": 22.46,
+        "qa_dhivehi_norm_f1": 7.08,
+        "u_fffd_pct": 9.3,
+        "foreign_indic_bleed_pct": 80.5,
+        "orphaned_fili_pct": 0.48
+      },
+      "label": "Gemma-2-2B-It M0-SFT (Vanilla SP 256k)"
+    },
+    {
+      "model_tag": "gemma2b",
+      "mode": "M5-SFT",
+      "steps_completed": 1500,
+      "initial_loss": 6.869,
+      "final_loss": 1.7854,
+      "train_wall_sec": 4374.5,
+      "sec_per_step": 2.916,
+      "mean_seq_tokens": 191.65,
+      "val_nll": 8.3587,
+      "bits_per_byte": 1.258,
+      "protocol_a_unpenalized": {
+        "greedy_loop_rate_pct": 5.7,
+        "en_dv_chrf_pp": 34.5,
+        "qa_dhivehi_norm_f1": 46.95,
+        "u_fffd_pct": 0.1,
+        "foreign_indic_bleed_pct": 41.2,
+        "orphaned_fili_pct": 0.04
+      },
+      "protocol_b_ngram_blocked": {
+        "greedy_loop_rate_pct": 0.0,
+        "en_dv_chrf_pp": 35.17,
+        "qa_dhivehi_norm_f1": 46.75,
+        "u_fffd_pct": 0.2,
+        "foreign_indic_bleed_pct": 47.6,
+        "orphaned_fili_pct": 0.02
+      },
+      "label": "Gemma-2-2B-It M5-SFT (Thaana-MorphBPE + FOCUS)"
+    },
+    {
+      "model_tag": "qwen3b",
+      "mode": "M2-SFT",
+      "steps_completed": 1500,
+      "initial_loss": 10.2434,
+      "final_loss": 2.7183,
+      "train_wall_sec": 9934.9,
+      "sec_per_step": 6.623,
+      "mean_seq_tokens": 190.37,
+      "val_nll": 5.3882,
+      "bits_per_byte": 0.811,
+      "protocol_a_unpenalized": {
+        "greedy_loop_rate_pct": 16.5,
+        "en_dv_chrf_pp": 27.05,
+        "qa_dhivehi_norm_f1": 38.54,
+        "u_fffd_pct": 0.1,
+        "foreign_indic_bleed_pct": 46.8,
+        "orphaned_fili_pct": 0.01
+      },
+      "protocol_b_ngram_blocked": {
+        "greedy_loop_rate_pct": 0.0,
+        "en_dv_chrf_pp": 29.75,
+        "qa_dhivehi_norm_f1": 38.8,
+        "u_fffd_pct": 0.1,
+        "foreign_indic_bleed_pct": 51.9,
+        "orphaned_fili_pct": 0.01
+      },
+      "label": "Qwen2.5-3B-Instruct M2-SFT (Thaana-MorphBPE + Mean)"
+    }
+  ]
+}

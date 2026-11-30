@@ -1,0 +1,89 @@
+# ==============================================================================
+# WP4 & WP5 Configuration: Full-Distribution Taxonomy, Multi-Ref & NormF1 Eval
+# Target Venue: ACM TALLIP (Manuscript ID TALLIP-26-0797 Resubmission)
+# Addresses: Reviewer 1 Criticisms #3 (Taxonomy scale/IAA) & #4 (Metric ceiling)
+# ==============================================================================
+
+experiment:
+  id: "wp4_wp5_taxonomy_and_multiref_eval"
+  seed: 42
+
+wp4_error_taxonomy:
+  total_translation_items: 2016
+  total_qa_items: 1134
+  evaluated_models:
+    - "Gemma-4-31B-It"
+    - "Llama-3.1-70B-Instruct"
+    - "Qwen-2.5-72B-Instruct"
+    - "Qwen-2.5-3B-Instruct-M0-Vanilla"
+    - "Qwen-2.5-3B-Instruct-M1-AlakxenderFlat8k"
+    - "Qwen-2.5-3B-Instruct-M5-ThaanaGraphemeBPE"
+    - "Llama-3.2-3B-Instruct-M0-Vanilla"
+    - "Llama-3.2-3B-Instruct-M5-ThaanaGraphemeBPE"
+  categories:
+    type_1_oscillation_loop:
+      char_ngram_range: [4, 12]
+      min_char_repeats: 4
+      token_ngram_size: 3
+      min_token_repeats: 3
+    type_2_orphaned_fili_diacritic:
+      # Any Thaana vowel sign (U+07A6..U+07B0) word-initially, after space/punct, or stacked >=2
+      regex_orphaned: "(?:^|[\\s\\p{P}])[\\u07A6-\\u07B0]"
+      regex_stacked: "[\\u07A6-\\u07B0]{2,}"
+    type_3_utf8_byte_corruption:
+      replacement_char: "\uFFFD"
+    type_4_suffix_case_detachment:
+      detached_clitics: ["ގެ", "އަށް", "ގައި", "އަކީ", "ތައް", "އެވެ", "ން"]
+    type_5_script_leakage:
+      allowed_non_thaana_ratio: 0.15
+    type_6_semantic_drift:
+      max_chrf_threshold: 25.0
+      max_e5_cosine_threshold: 0.72
+  human_annotation_protocol:
+    wave1_stratified_sample_size: 300
+    wave2_blinded_retest_size: 75
+    washout_interval_days: 14
+    target_intra_annotator_kappa: 0.82
+    wave1_csv_path: "data/annotation/human_iaa_300.csv"
+    wave2_csv_path: "data/annotation/human_intra_retest_75.csv"
+
+wp5_multiref_and_norm_eval:
+  # 1. Morpheme-Normalized QA Token F1 (Dhivehi-NormF1)
+  dhivehi_norm_f1:
+    strip_zero_width: true
+    normalize_punctuation: true
+    agglutinative_suffixes_to_strip:
+      - "އެވެ"  # sentence-final declarative particle (-eve)
+      - "ގައި"  # locative case marker (-gai)
+      - "އަށް"  # dative/allative case marker (-ah)
+      - "ގެ"    # genitive case marker (-ge)
+      - "އަކީ"  # copula/topic marker (-akee)
+      - "ތައް"  # plural marker (-tak)
+      - "ން"    # ablative/instrumental suffix (-n)
+  # 2. 3-Reference Gold Sub-Benchmark (N = 250)
+  multi_reference_gold:
+    total_items: 250
+    translation_items: 150
+    qa_items: 100
+    num_references_per_item: 3
+    registers:
+      ref_1: "Archival Literary Register (Saruna / Formal)"
+      ref_2: "Standard Modern Malé Press Register"
+      ref_3: "Suffix-Reordered / Paraphrased Grammatical Synonym"
+    gold_file_path: "data/annotation/multiref_gold_250.jsonl"
+  # 3. Post-Editing Effort (TER / HTER) & Neural Semantic Equivalence
+  metrics:
+    sacrebleu_metrics: ["BLEU", "chrF2++", "TER"]
+    chrf_word_order: 2
+    chrf_char_order: 6
+    neural_embedding_model: "intfloat/multilingual-e5-large-instruct"
+    secondary_embedding_model: "sentence-transformers/LaBSE"
+    hter_human_postedit_sample: 100  # 50 Vanilla M0 vs. 50 Adapted M5
+    bootstrap_resamples: 10000
+    significance_alpha: 0.01
+
+outputs:
+  taxonomy_table_tex: "results/tables/tab_error_taxonomy_full.tex"
+  iaa_validation_table_tex: "results/tables/tab_iaa_classifier_validation.tex"
+  normf1_qa_table_tex: "results/tables/tab_qa_normf1_comparison.tex"
+  multiref_table_tex: "results/tables/tab_multiref_translation_eval.tex"

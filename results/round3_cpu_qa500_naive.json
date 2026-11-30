@@ -1,0 +1,607 @@
+{
+  "naive_tokenizer_r10": {
+    "bench_5220_naive_bpe": {
+      "n_items": 8106,
+      "total_tokens": 559911,
+      "fertility": 2.195,
+      "single_char_fili_tokens": 12237,
+      "single_char_fili_pct": 2.186,
+      "fili_initial_tokens": 171794,
+      "fili_initial_tok_pct": 30.682,
+      "fili_initial_char_pct": 17.179
+    },
+    "bench_5220_grapheme_pua": {
+      "n_items": 8106,
+      "total_tokens": 514928,
+      "fertility": 2.019,
+      "single_char_fili_tokens": 155,
+      "single_char_fili_pct": 0.03,
+      "fili_initial_tokens": 174,
+      "fili_initial_tok_pct": 0.034,
+      "fili_initial_char_pct": 0.017
+    }
+  },
+  "qa500_audits": {
+    "n_qa_total": 500,
+    "n_qa_clean": 464,
+    "flag_keys_seen": {
+      "(('defect_tags', '[]'),)": 464,
+      "(('defect_tags', \"['ocr_defect']\"),)": 1,
+      "(('defect_tags', \"['question_typo']\"),)": 10,
+      "(('defect_tags', \"['question_typo', 'ocr_defect']\"),)": 21,
+      "(('defect_tags', \"['ocr_defect', 'question_typo']\"),)": 1,
+      "(('defect_tags', \"['question_typo', 'ocr_defect', 'verbose_clause_ref1']\"),)": 3
+    },
+    "table25_qa500_sensitivity": {
+      "Gemma-4-31B-It": {
+        "full": {
+          "n": 500,
+          "ref1": 70.07,
+          "ref2": 73.58,
+          "dual": 79.64,
+          "dual_exact": 69.55,
+          "mean_words": 4.44
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 71.29,
+          "ref2": 74.22,
+          "dual": 80.3,
+          "dual_exact": 70.45,
+          "mean_words": 4.42
+        },
+        "delta_dual": 0.66
+      },
+      "Gemma-2-2B M5-SFT (Proto B)": {
+        "full": {
+          "n": 500,
+          "ref1": 47.09,
+          "ref2": 43.72,
+          "dual": 53.92,
+          "dual_exact": 35.65,
+          "mean_words": 11.75
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 48.43,
+          "ref2": 44.13,
+          "dual": 54.68,
+          "dual_exact": 36.42,
+          "mean_words": 11.86
+        },
+        "delta_dual": 0.76
+      },
+      "Gemma-2-2B M5-SFT (Proto A)": {
+        "full": {
+          "n": 500,
+          "ref1": 46.94,
+          "ref2": 44.16,
+          "dual": 53.92,
+          "dual_exact": 35.28,
+          "mean_words": 13.6
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 48.47,
+          "ref2": 44.61,
+          "dual": 54.84,
+          "dual_exact": 36.11,
+          "mean_words": 13.79
+        },
+        "delta_dual": 0.92
+      },
+      "Gemma-2-2B M6-SFT (Proto A)": {
+        "full": {
+          "n": 500,
+          "ref1": 47.77,
+          "ref2": 42.59,
+          "dual": 53.6,
+          "dual_exact": 34.37,
+          "mean_words": 15.16
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 49.22,
+          "ref2": 43.55,
+          "dual": 54.9,
+          "dual_exact": 35.11,
+          "mean_words": 15.01
+        },
+        "delta_dual": 1.3
+      },
+      "Gemma-2-2B M6-SFT (Proto B)": {
+        "full": {
+          "n": 500,
+          "ref1": 47.28,
+          "ref2": 42.36,
+          "dual": 53.25,
+          "dual_exact": 34.87,
+          "mean_words": 12.27
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 48.77,
+          "ref2": 43.21,
+          "dual": 54.43,
+          "dual_exact": 35.56,
+          "mean_words": 12.26
+        },
+        "delta_dual": 1.18
+      },
+      "Qwen2.5-3B M2-SFT (Proto B)": {
+        "full": {
+          "n": 500,
+          "ref1": 39.03,
+          "ref2": 36.83,
+          "dual": 45.58,
+          "dual_exact": 27.61,
+          "mean_words": 17.82
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 40.01,
+          "ref2": 37.04,
+          "dual": 46.24,
+          "dual_exact": 27.9,
+          "mean_words": 18.35
+        },
+        "delta_dual": 0.66
+      },
+      "Qwen2.5-3B M5-SFT (Proto B)": {
+        "full": {
+          "n": 500,
+          "ref1": 40.01,
+          "ref2": 36.01,
+          "dual": 45.49,
+          "dual_exact": 27.5,
+          "mean_words": 17.53
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 41.12,
+          "ref2": 36.66,
+          "dual": 46.48,
+          "dual_exact": 27.82,
+          "mean_words": 18.09
+        },
+        "delta_dual": 0.99
+      },
+      "Qwen2.5-3B M2-SFT (Proto A)": {
+        "full": {
+          "n": 500,
+          "ref1": 38.52,
+          "ref2": 36.52,
+          "dual": 44.91,
+          "dual_exact": 26.34,
+          "mean_words": 22.21
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 39.78,
+          "ref2": 37.0,
+          "dual": 45.8,
+          "dual_exact": 26.65,
+          "mean_words": 22.84
+        },
+        "delta_dual": 0.89
+      },
+      "Qwen2.5-3B M5-SFT (Proto A)": {
+        "full": {
+          "n": 500,
+          "ref1": 38.91,
+          "ref2": 35.22,
+          "dual": 44.55,
+          "dual_exact": 26.39,
+          "mean_words": 21.33
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 39.87,
+          "ref2": 35.7,
+          "dual": 45.36,
+          "dual_exact": 26.69,
+          "mean_words": 21.72
+        },
+        "delta_dual": 0.81
+      },
+      "Gemma-2-2B M5-Stage2": {
+        "full": {
+          "n": 500,
+          "ref1": 19.55,
+          "ref2": 16.93,
+          "dual": 23.18,
+          "dual_exact": 16.01,
+          "mean_words": 5.4
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 20.04,
+          "ref2": 16.79,
+          "dual": 23.31,
+          "dual_exact": 16.19,
+          "mean_words": 5.44
+        },
+        "delta_dual": 0.13
+      },
+      "Gemma-2-2B M0-SFT (Proto A)": {
+        "full": {
+          "n": 500,
+          "ref1": 15.54,
+          "ref2": 16.35,
+          "dual": 19.15,
+          "dual_exact": 9.15,
+          "mean_words": 13.3
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 16.15,
+          "ref2": 16.98,
+          "dual": 19.78,
+          "dual_exact": 9.48,
+          "mean_words": 13.31
+        },
+        "delta_dual": 0.63
+      },
+      "Qwen2.5-3B M5-Stage2": {
+        "full": {
+          "n": 500,
+          "ref1": 16.9,
+          "ref2": 14.73,
+          "dual": 19.07,
+          "dual_exact": 9.68,
+          "mean_words": 14.99
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 17.39,
+          "ref2": 15.15,
+          "dual": 19.59,
+          "dual_exact": 9.85,
+          "mean_words": 15.63
+        },
+        "delta_dual": 0.52
+      },
+      "Gemma-3-270M-ctx (Proto A)": {
+        "full": {
+          "n": 446,
+          "ref1": 14.96,
+          "ref2": 13.85,
+          "dual": 18.11,
+          "dual_exact": 8.51,
+          "mean_words": 13.68
+        },
+        "clean": {
+          "n": 410,
+          "ref1": 15.06,
+          "ref2": 13.64,
+          "dual": 17.94,
+          "dual_exact": 8.65,
+          "mean_words": 13.51
+        },
+        "delta_dual": -0.17
+      },
+      "Llama-3.1-70B-Instruct": {
+        "full": {
+          "n": 500,
+          "ref1": 10.6,
+          "ref2": 6.41,
+          "dual": 12.88,
+          "dual_exact": 7.8,
+          "mean_words": 10.98
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 11.04,
+          "ref2": 6.6,
+          "dual": 13.48,
+          "dual_exact": 8.16,
+          "mean_words": 10.52
+        },
+        "delta_dual": 0.6
+      },
+      "Gemma-2-2B M0-SFT (Proto B)": {
+        "full": {
+          "n": 500,
+          "ref1": 7.02,
+          "ref2": 7.18,
+          "dual": 9.51,
+          "dual_exact": 5.31,
+          "mean_words": 8.44
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 7.2,
+          "ref2": 7.24,
+          "dual": 9.71,
+          "dual_exact": 5.53,
+          "mean_words": 8.5
+        },
+        "delta_dual": 0.2
+      },
+      "Qwen-2.5-72B-Instruct": {
+        "full": {
+          "n": 500,
+          "ref1": 8.29,
+          "ref2": 3.05,
+          "dual": 9.34,
+          "dual_exact": 3.5,
+          "mean_words": 27.43
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 8.81,
+          "ref2": 3.24,
+          "dual": 9.92,
+          "dual_exact": 3.75,
+          "mean_words": 27.47
+        },
+        "delta_dual": 0.58
+      },
+      "Gemma-2-27B-It": {
+        "full": {
+          "n": 500,
+          "ref1": 5.4,
+          "ref2": 4.08,
+          "dual": 7.08,
+          "dual_exact": 3.72,
+          "mean_words": 18.0
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 5.56,
+          "ref2": 4.25,
+          "dual": 7.32,
+          "dual_exact": 3.87,
+          "mean_words": 17.69
+        },
+        "delta_dual": 0.24
+      },
+      "Qwen2.5-3B M0-SFT (Proto B)": {
+        "full": {
+          "n": 500,
+          "ref1": 0.3,
+          "ref2": 0.8,
+          "dual": 0.8,
+          "dual_exact": 0.26,
+          "mean_words": 8.18
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 0.32,
+          "ref2": 0.86,
+          "dual": 0.86,
+          "dual_exact": 0.27,
+          "mean_words": 8.17
+        },
+        "delta_dual": 0.06
+      },
+      "Qwen2.5-3B M0-SFT (Proto A)": {
+        "full": {
+          "n": 500,
+          "ref1": 0.27,
+          "ref2": 0.35,
+          "dual": 0.41,
+          "dual_exact": 0.19,
+          "mean_words": 7.65
+        },
+        "clean": {
+          "n": 464,
+          "ref1": 0.29,
+          "ref2": 0.37,
+          "dual": 0.44,
+          "dual_exact": 0.2,
+          "mean_words": 7.68
+        },
+        "delta_dual": 0.03
+      }
+    },
+    "qa_boot_10k": {
+      "qa_g2_m5_vs_m0_a_r2": {
+        "n": 500,
+        "mean_a": 44.16,
+        "mean_b": 16.35,
+        "delta": 27.81,
+        "ci_95": [
+          23.97,
+          31.8
+        ],
+        "p_value": 0.0001
+      },
+      "qa_g2_m5_vs_m0_a_du": {
+        "n": 500,
+        "mean_a": 53.92,
+        "mean_b": 19.15,
+        "delta": 34.77,
+        "ci_95": [
+          30.93,
+          38.63
+        ],
+        "p_value": 0.0001
+      },
+      "qa_g2_m5_vs_m0_b_r2": {
+        "n": 500,
+        "mean_a": 43.72,
+        "mean_b": 7.18,
+        "delta": 36.53,
+        "ci_95": [
+          32.93,
+          40.16
+        ],
+        "p_value": 0.0001
+      },
+      "qa_g2_m5_vs_m0_b_du": {
+        "n": 500,
+        "mean_a": 53.92,
+        "mean_b": 9.51,
+        "delta": 44.41,
+        "ci_95": [
+          40.91,
+          47.87
+        ],
+        "p_value": 0.0001
+      },
+      "qa_q3_m5_vs_m0_a_r2": {
+        "n": 500,
+        "mean_a": 35.22,
+        "mean_b": 0.35,
+        "delta": 34.88,
+        "ci_95": [
+          31.61,
+          38.18
+        ],
+        "p_value": 0.0001
+      },
+      "qa_q3_m5_vs_m0_a_du": {
+        "n": 500,
+        "mean_a": 44.55,
+        "mean_b": 0.41,
+        "delta": 44.13,
+        "ci_95": [
+          40.75,
+          47.56
+        ],
+        "p_value": 0.0001
+      },
+      "qa_q3_m5_vs_m2_a_r2": {
+        "n": 500,
+        "mean_a": 35.22,
+        "mean_b": 36.52,
+        "delta": -1.3,
+        "ci_95": [
+          -3.97,
+          1.31
+        ],
+        "p_value": 0.3357
+      },
+      "qa_q3_m5_vs_m2_a_du": {
+        "n": 500,
+        "mean_a": 44.55,
+        "mean_b": 44.91,
+        "delta": -0.37,
+        "ci_95": [
+          -3.18,
+          2.44
+        ],
+        "p_value": 0.7987
+      },
+      "qa_g2_m5_vs_m6_a_r2_expl": {
+        "n": 500,
+        "mean_a": 44.16,
+        "mean_b": 42.59,
+        "delta": 1.57,
+        "ci_95": [
+          -1.18,
+          4.31
+        ],
+        "p_value": 0.2573
+      },
+      "qa_g2_m5_vs_m6_b_r2_expl": {
+        "n": 500,
+        "mean_a": 43.72,
+        "mean_b": 42.36,
+        "delta": 1.35,
+        "ci_95": [
+          -1.42,
+          4.09
+        ],
+        "p_value": 0.3338
+      },
+      "qa_g2_m5_vs_m6_a_du_expl": {
+        "n": 500,
+        "mean_a": 53.92,
+        "mean_b": 53.6,
+        "delta": 0.33,
+        "ci_95": [
+          -2.44,
+          3.11
+        ],
+        "p_value": 0.8157
+      },
+      "qa_g2_m5_vs_m6_b_du_expl": {
+        "n": 500,
+        "mean_a": 53.92,
+        "mean_b": 53.25,
+        "delta": 0.66,
+        "ci_95": [
+          -2.12,
+          3.46
+        ],
+        "p_value": 0.6351
+      },
+      "qa_g2_m5_vs_m6_a_fili": {
+        "n": 500,
+        "mean_a": 1.2,
+        "mean_b": 2.0,
+        "delta": -0.8,
+        "ci_95": [
+          -1.8,
+          0.0
+        ],
+        "p_value": 0.1377
+      },
+      "qa_g2_m5_vs_m6_b_fili": {
+        "n": 500,
+        "mean_a": 0.8,
+        "mean_b": 1.4,
+        "delta": -0.6,
+        "ci_95": [
+          -1.6,
+          0.4
+        ],
+        "p_value": 0.3354
+      }
+    },
+    "holm18_p_adj": {
+      "qa_g2_m5_vs_m0_a_r2": 0.0018,
+      "qa_g2_m5_vs_m0_a_du": 0.0018,
+      "qa_g2_m5_vs_m0_b_r2": 0.0018,
+      "qa_g2_m5_vs_m0_b_du": 0.0018,
+      "qa_q3_m5_vs_m0_a_r2": 0.0018,
+      "qa_q3_m5_vs_m0_a_du": 0.0018,
+      "mt_g2_m5_vs_m0_a_r2": 0.0018,
+      "mt_g2_m5_vs_m0_a_du": 0.0018,
+      "mt_g2_m5_vs_m0_b_r2": 0.0018,
+      "mt_g2_m5_vs_m0_b_du": 0.0018,
+      "mt_q3_m5_vs_m0_a_r2": 0.0018,
+      "mt_q3_m5_vs_m0_a_du": 0.0018,
+      "mt_g2_m5_b_vs_g4_r2": 0.0018,
+      "mt_g2_m5_b_vs_gem38_r2": 0.149,
+      "mt_q3_m5_vs_m2_a_du": 0.7556,
+      "mt_q3_m5_vs_m2_a_r2": 0.7556,
+      "qa_q3_m5_vs_m2_a_r2": 0.7556,
+      "qa_q3_m5_vs_m2_a_du": 0.7987
+    },
+    "holm19_p_adj": {
+      "qa_g2_m5_vs_m0_a_r2": 0.0019,
+      "qa_g2_m5_vs_m0_a_du": 0.0019,
+      "qa_g2_m5_vs_m0_b_r2": 0.0019,
+      "qa_g2_m5_vs_m0_b_du": 0.0019,
+      "qa_q3_m5_vs_m0_a_r2": 0.0019,
+      "qa_q3_m5_vs_m0_a_du": 0.0019,
+      "mt_g2_m5_vs_m0_a_r2": 0.0019,
+      "mt_g2_m5_vs_m0_a_du": 0.0019,
+      "mt_g2_m5_vs_m0_b_r2": 0.0019,
+      "mt_g2_m5_vs_m0_b_du": 0.0019,
+      "mt_q3_m5_vs_m0_a_r2": 0.0019,
+      "mt_q3_m5_vs_m0_a_du": 0.0019,
+      "mt_g2_m5_b_vs_g4_r2": 0.0019,
+      "mt_g2_m5_a_vs_g4_r2": 0.0019,
+      "mt_g2_m5_b_vs_gem38_r2": 0.149,
+      "mt_q3_m5_vs_m2_a_du": 0.7556,
+      "mt_q3_m5_vs_m2_a_r2": 0.7556,
+      "qa_q3_m5_vs_m2_a_r2": 0.7556,
+      "qa_q3_m5_vs_m2_a_du": 0.7987
+    },
+    "table24_m5b_500": {
+      "exact_surface": 32.92,
+      "cleanup_only_nowin": 35.56,
+      "window_cleanup_0sfx": 51.86,
+      "norm_7sfx_nowin": 36.51,
+      "full_normf1_7sfx": 53.92,
+      "leave_out_eve": 52.98,
+      "leave_out_akee": 53.83,
+      "leave_out_thah": 53.79,
+      "leave_out_case4": 52.92
+    }
+  }
+}

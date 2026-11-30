@@ -1,0 +1,101 @@
+# ==============================================================================
+# WP3 Configuration: Thaana-GraphemeBPE Tokenizer & Cross-Lingual Embedding Graft
+# Target Venue: ACM TALLIP (Manuscript ID TALLIP-26-0797 Resubmission)
+# Addresses: Reviewer 1 Criticism #1 (Algorithmic/architectural solution to collapse)
+# ==============================================================================
+
+experiment:
+  id: "wp3_thaana_grapheme_bpe_graft"
+  seed: 42
+  primary_base_model: "Qwen/Qwen2.5-3B-Instruct"
+  secondary_base_model: "unsloth/Llama-3.2-3B-Instruct"
+
+tokenizer_design:
+  vocab_extension_size: 8192
+  train_corpus_path: "data/processed/dhivehi_clean_pretrain.jsonl"
+  # Grapheme- & Fili-Safe Pre-Tokenization Regex:
+  # Base Thaana consonants (U+0780..U+07A5, U+07B1) MUST stay bound to their
+  # immediately following Fili vowel diacritic (U+07A6..U+07B0) so a Fili
+  # diacritic can NEVER be emitted as a standalone or token-initial unit.
+  fili_safe_regex_pattern: "([\\u0780-\\u07A5\\u07B1][\\u07A6-\\u07B0]?)+|[^\\r\\n\\p{L}\\p{N}]?[\\p{L}]+|\\p{N}{1,3}| ?[^\\s\\p{L}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+"
+  min_Subword_frequency: 5
+
+prior_community_baselines:
+  # Prior Hugging Face tokenizers audited in Section 4:
+  # - alakxender/bert-dhivehi-tokenizer-extended (+100,000 flat whole words via add_tokens on mBERT)
+  # - alakxender/dhivehi-roberta-tokenizer-extended (+10,000 flat whole words >=3 chars via add_tokens on roberta-base)
+  hf_reference_repos:
+    - "alakxender/bert-dhivehi-tokenizer-extended"
+    - "alakxender/dhivehi-roberta-tokenizer-extended"
+  m1_flat_word_injection_size: 8192
+  m1_min_word_chars: 3
+
+ablation_matrix:
+  M0_vanilla_byte_fallback:
+    tokenizer: "vanilla"
+    init_method: "none"
+    training: "none"
+  M1_alakxender_flat_word_8k:
+    tokenizer: "flat_whole_word_add_tokens_8192"
+    init_method: "subtoken_mean"
+    training: "stage1_ plus_stage2"
+  M2_thaana_grapheme_bpe_mean_init:
+    tokenizer: "thaana_grapheme_bpe_8192"
+    init_method: "subtoken_mean"
+    training: "stage1_plus_stage2"
+  M3_thaana_grapheme_bpe_wechsel:
+    tokenizer: "thaana_grapheme_bpe_8192"
+    init_method: "wechsel_bilingual_static"
+    training: "stage1_plus_stage2"
+  M4_thaana_grapheme_bpe_focus_tokalign_zero_shot:
+    tokenizer: "thaana_grapheme_bpe_8192"
+    init_method: "focus_tokalign_sparse_anchor"
+    training: "none"
+  M5_thaana_grapheme_bpe_focus_tokalign_full:
+    tokenizer: "thaana_grapheme_bpe_8192"
+    init_method: "focus_tokalign_sparse_anchor"
+    training: "stage1_plus_stage2"
+
+embedding_initialization:
+  fasttext_dim: 300
+  fasttext_epochs: 10
+  bilingual_lexicon_repo: "alakxender/dhivehi-english-word-translations"
+  focus_top_k_anchors: 50
+  focus_softmax_temperature: 0.1
+
+training_24gb_gpu:
+  stage1_lexical_alignment:
+    description: "Freeze all transformer blocks; train only embed_tokens and lm_head on clean Dhivehi corpus"
+    freeze_backbone: true
+    trainable_modules: ["embed_tokens", "lm_head"]
+    mask_original_vocab_grads: true  # Update only the newly grafted +8,192 rows
+    total_tokens: 25000000
+    seq_len: 1024
+    per_device_train_batch_size: 8
+    gradient_accumulation_steps: 8
+    learning_rate: 1.0e-3
+    warmup_ratio: 0.05
+    bf16: true
+    gradient_checkpointing: true
+    estimated_peak_vram_gb: 9.5
+  stage2_syntactic_qlora:
+    description: "4-bit/bf16 QLoRA on attention+MLP blocks while keeping embed_tokens and lm_head trainable"
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+    modules_to_save: ["embed_tokens", "lm_head"]
+    held_out_instruction_pairs: 5000  # Strictly disjoint from Dhivehi-Bench
+    epochs: 1
+    seq_len: 1024
+    per_device_train_batch_size: 4
+    gradient_accumulation_steps: 16
+    learning_rate: 2.0e-4
+    bf16: true
+    gradient_checkpointing: true
+    estimated_peak_vram_gb: 16.5
+
+outputs:
+  fertility_table_tex: "results/tables/tab_fertility_comparison.tex"
+  ablation_table_tex: "results/tables/tab_wp3_vocab_graft_ablation.tex"
+  checkpoints_dir: "results/checkpoints"

@@ -1,0 +1,116 @@
+{
+  "arc_n": 1172,
+  "hellaswag_n": 1000,
+  "m6_mcq_exact": {
+    "mcq_logprob_acc_pct": 44.8,
+    "mcq_gen_acc_pct": 37.8,
+    "elapsed_sec": 155.8
+  },
+  "models": {
+    "gemma2b": {
+      "M0": {
+        "arc_challenge": {
+          "n": 1172,
+          "acc_norm": 52.65
+        },
+        "hellaswag": {
+          "n": 1000,
+          "acc_norm": 72.8
+        },
+        "arc_retention_pct": 100.0,
+        "hellaswag_retention_pct": 100.0
+      },
+      "M0_SFT": {
+        "arc_challenge": {
+          "n": 1172,
+          "acc_norm": 48.81
+        },
+        "hellaswag": {
+          "n": 1000,
+          "acc_norm": 67.1
+        },
+        "arc_retention_pct": 92.7,
+        "hellaswag_retention_pct": 92.2
+      },
+      "M5_SFT": {
+        "arc_challenge": {
+          "n": 1172,
+          "acc_norm": 42.66
+        },
+        "hellaswag": {
+          "n": 1000,
+          "acc_norm": 57.8
+        },
+        "arc_retention_pct": 81.0,
+        "hellaswag_retention_pct": 79.4
+      },
+      "M6_SFT": {
+        "arc_challenge": {
+          "n": 1172,
+          "acc_norm": 43.34
+        },
+        "hellaswag": {
+          "n": 1000,
+          "acc_norm": 55.9
+        },
+        "arc_retention_pct": 82.3,
+        "hellaswag_retention_pct": 76.8
+      }
+    },
+    "qwen3b": {
+      "M0": {
+        "arc_challenge": {
+          "n": 1172,
+          "acc_norm": 48.21
+        },
+        "hellaswag": {
+          "n": 1000,
+          "acc_norm": 76.4
+        },
+        "arc_retention_pct": 100.0,
+        "hellaswag_retention_pct": 100.0
+      },
+      "M0_SFT": {
+        "arc_challenge": {
+          "n": 1172,
+          "acc_norm": 50.85
+        },
+        "hellaswag": {
+          "n": 1000,
+          "acc_norm": 71.0
+        },
+        "arc_retention_pct": 105.5,
+        "hellaswag_retention_pct": 92.9
+      },
+      "M5_SFT": {
+        "arc_challenge": {
+          "n": 1172,
+          "acc": 44.28,
+          "acc_norm": 46.42
+        },
+        "hellaswag": {
+          "n": 1000,
+          "acc": 48.1,
+          "acc_norm": 64.4
+        },
+        "arc_retention_pct": 96.3,
+        "hellaswag_retention_pct": 84.3,
+        "elapsed_sec": 640.3
+      },
+      "M6_SFT": {
+        "arc_challenge": {
+          "n": 1172,
+          "acc": 42.75,
+          "acc_norm": 46.42
+        },
+        "hellaswag": {
+          "n": 1000,
+          "acc": 47.8,
+          "acc_norm": 64.9
+        },
+        "arc_retention_pct": 96.3,
+        "hellaswag_retention_pct": 84.9
+      }
+    }
+  }
+}

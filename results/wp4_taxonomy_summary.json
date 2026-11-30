@@ -1,0 +1,326 @@
+{
+  "models": {
+    "Gemma-4-31B-It__Translation_EN_DV": {
+      "n_thaana_target_items": 2016,
+      "mean_chrf": 34.58,
+      "primary_hierarchy_pct": {
+        "Type_I_Oscillation_Loop": 5.7,
+        "Type_II_Orphaned_Stacked_Fili": 7.19,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 0.1,
+        "Type_V_Script_Leakage": 78.08,
+        "Type_VI_Semantic_Drift": 1.19,
+        "Valid_Adequate_Generation": 7.74
+      },
+      "multilabel_prevalence_pct": {
+        "Type_I_Local_Loop": 5.7,
+        "Type_I_Persistent_Loop": 5.65,
+        "Type_II_Orphaned_Stacked_Fili": 8.78,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 1.39,
+        "Type_V_Any_Script_Leakage": 88.99,
+        "Type_V_Heavy_Script_Leakage": 55.8,
+        "Type_VI_Low_chrF_Drift": 16.87,
+        "Any_Orthographic_Or_Loop_Defect": 91.07
+      }
+    },
+    "Llama-3.1-70B-Instruct__Translation_EN_DV": {
+      "n_thaana_target_items": 2016,
+      "mean_chrf": 28.82,
+      "primary_hierarchy_pct": {
+        "Type_I_Oscillation_Loop": 25.45,
+        "Type_II_Orphaned_Stacked_Fili": 0.2,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 6.85,
+        "Type_V_Script_Leakage": 1.64,
+        "Type_VI_Semantic_Drift": 13.89,
+        "Valid_Adequate_Generation": 51.98
+      },
+      "multilabel_prevalence_pct": {
+        "Type_I_Local_Loop": 25.45,
+        "Type_I_Persistent_Loop": 7.99,
+        "Type_II_Orphaned_Stacked_Fili": 0.3,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 8.28,
+        "Type_V_Any_Script_Leakage": 1.79,
+        "Type_V_Heavy_Script_Leakage": 0.4,
+        "Type_VI_Low_chrF_Drift": 36.56,
+        "Any_Orthographic_Or_Loop_Defect": 34.13
+      }
+    },
+    "Qwen-2.5-72B-Instruct__Translation_EN_DV": {
+      "n_thaana_target_items": 2016,
+      "mean_chrf": 10.0,
+      "primary_hierarchy_pct": {
+        "Type_I_Oscillation_Loop": 72.72,
+        "Type_II_Orphaned_Stacked_Fili": 0.45,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 0.64,
+        "Type_V_Script_Leakage": 15.67,
+        "Type_VI_Semantic_Drift": 9.87,
+        "Valid_Adequate_Generation": 0.64
+      },
+      "multilabel_prevalence_pct": {
+        "Type_I_Local_Loop": 72.72,
+        "Type_I_Persistent_Loop": 34.33,
+        "Type_II_Orphaned_Stacked_Fili": 6.65,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 4.07,
+        "Type_V_Any_Script_Leakage": 32.69,
+        "Type_V_Heavy_Script_Leakage": 20.83,
+        "Type_VI_Low_chrF_Drift": 99.21,
+        "Any_Orthographic_Or_Loop_Defect": 89.48
+      }
+    },
+    "Gemma-2-27B-It__Translation_EN_DV": {
+      "n_thaana_target_items": 2016,
+      "mean_chrf": 13.29,
+      "primary_hierarchy_pct": {
+        "Type_I_Oscillation_Loop": 34.77,
+        "Type_II_Orphaned_Stacked_Fili": 3.82,
+        "Type_III_UTF8_Byte_Corruption": 0.1,
+        "Type_IV_Suffix_Detachment": 2.28,
+        "Type_V_Script_Leakage": 54.37,
+        "Type_VI_Semantic_Drift": 3.22,
+        "Valid_Adequate_Generation": 1.44
+      },
+      "multilabel_prevalence_pct": {
+        "Type_I_Local_Loop": 34.77,
+        "Type_I_Persistent_Loop": 15.13,
+        "Type_II_Orphaned_Stacked_Fili": 5.95,
+        "Type_III_UTF8_Byte_Corruption": 0.1,
+        "Type_IV_Suffix_Detachment": 30.7,
+        "Type_V_Any_Script_Leakage": 85.91,
+        "Type_V_Heavy_Script_Leakage": 52.58,
+        "Type_VI_Low_chrF_Drift": 85.12,
+        "Any_Orthographic_Or_Loop_Defect": 95.34
+      }
+    },
+    "Gemini-3.8-Pro__Translation_EN_DV": {
+      "n_thaana_target_items": 2016,
+      "mean_chrf": 30.18,
+      "primary_hierarchy_pct": {
+        "Type_I_Oscillation_Loop": 0.0,
+        "Type_II_Orphaned_Stacked_Fili": 0.15,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 0.6,
+        "Type_V_Script_Leakage": 47.52,
+        "Type_VI_Semantic_Drift": 0.55,
+        "Valid_Adequate_Generation": 51.19
+      },
+      "multilabel_prevalence_pct": {
+        "Type_I_Local_Loop": 0.0,
+        "Type_I_Persistent_Loop": 0.0,
+        "Type_II_Orphaned_Stacked_Fili": 0.15,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 0.6,
+        "Type_V_Any_Script_Leakage": 47.52,
+        "Type_V_Heavy_Script_Leakage": 46.03,
+        "Type_VI_Low_chrF_Drift": 46.53,
+        "Any_Orthographic_Or_Loop_Defect": 48.26
+      }
+    },
+    "Gemma-4-31B-It__Extractive_QA": {
+      "n_thaana_target_items": 1125,
+      "mean_chrf": 63.03,
+      "primary_hierarchy_pct": {
+        "Type_I_Oscillation_Loop": 0.09,
+        "Type_II_Orphaned_Stacked_Fili": 0.18,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 0.71,
+        "Type_V_Script_Leakage": 3.82,
+        "Type_VI_Semantic_Drift": 12.98,
+        "Valid_Adequate_Generation": 82.22
+      },
+      "multilabel_prevalence_pct": {
+        "Type_I_Local_Loop": 0.09,
+        "Type_I_Persistent_Loop": 0.09,
+        "Type_II_Orphaned_Stacked_Fili": 0.18,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 0.8,
+        "Type_V_Any_Script_Leakage": 4.0,
+        "Type_V_Heavy_Script_Leakage": 2.84,
+        "Type_VI_Low_chrF_Drift": 14.31,
+        "Any_Orthographic_Or_Loop_Defect": 4.8
+      }
+    },
+    "Llama-3.1-70B-Instruct__Extractive_QA": {
+      "n_thaana_target_items": 1125,
+      "mean_chrf": 20.15,
+      "primary_hierarchy_pct": {
+        "Type_I_Oscillation_Loop": 13.16,
+        "Type_II_Orphaned_Stacked_Fili": 0.0,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 5.6,
+        "Type_V_Script_Leakage": 0.53,
+        "Type_VI_Semantic_Drift": 55.2,
+        "Valid_Adequate_Generation": 25.51
+      },
+      "multilabel_prevalence_pct": {
+        "Type_I_Local_Loop": 13.16,
+        "Type_I_Persistent_Loop": 2.58,
+        "Type_II_Orphaned_Stacked_Fili": 0.0,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 5.78,
+        "Type_V_Any_Script_Leakage": 0.89,
+        "Type_V_Heavy_Script_Leakage": 0.27,
+        "Type_VI_Low_chrF_Drift": 71.29,
+        "Any_Orthographic_Or_Loop_Defect": 19.29
+      }
+    },
+    "Qwen-2.5-72B-Instruct__Extractive_QA": {
+      "n_thaana_target_items": 1125,
+      "mean_chrf": 12.69,
+      "primary_hierarchy_pct": {
+        "Type_I_Oscillation_Loop": 33.69,
+        "Type_II_Orphaned_Stacked_Fili": 0.09,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 1.6,
+        "Type_V_Script_Leakage": 1.16,
+        "Type_VI_Semantic_Drift": 52.09,
+        "Valid_Adequate_Generation": 11.38
+      },
+      "multilabel_prevalence_pct": {
+        "Type_I_Local_Loop": 33.69,
+        "Type_I_Persistent_Loop": 18.4,
+        "Type_II_Orphaned_Stacked_Fili": 0.89,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 2.49,
+        "Type_V_Any_Script_Leakage": 1.78,
+        "Type_V_Heavy_Script_Leakage": 1.07,
+        "Type_VI_Low_chrF_Drift": 84.8,
+        "Any_Orthographic_Or_Loop_Defect": 36.53
+      }
+    },
+    "Gemma-2-27B-It__Extractive_QA": {
+      "n_thaana_target_items": 1125,
+      "mean_chrf": 11.83,
+      "primary_hierarchy_pct": {
+        "Type_I_Oscillation_Loop": 6.93,
+        "Type_II_Orphaned_Stacked_Fili": 0.09,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 2.76,
+        "Type_V_Script_Leakage": 4.71,
+        "Type_VI_Semantic_Drift": 73.69,
+        "Valid_Adequate_Generation": 11.82
+      },
+      "multilabel_prevalence_pct": {
+        "Type_I_Local_Loop": 6.93,
+        "Type_I_Persistent_Loop": 4.89,
+        "Type_II_Orphaned_Stacked_Fili": 0.09,
+        "Type_III_UTF8_Byte_Corruption": 0.0,
+        "Type_IV_Suffix_Detachment": 3.56,
+        "Type_V_Any_Script_Leakage": 4.8,
+        "Type_V_Heavy_Script_Leakage": 4.09,
+        "Type_VI_Low_chrF_Drift": 87.38,
+        "Any_Orthographic_Or_Loop_Defect": 14.49
+      }
+    }
+  },
+  "romanized_ablation_200": {
+    "gemma4": {
+      "n_items": 200,
+      "thaana_local_loop_pct": 5.5,
+      "thaana_persistent_loop_pct": 5.5,
+      "thaana_cross_script_leak_pct": 88.0,
+      "romanized_local_loop_pct": 40.0,
+      "romanized_persistent_loop_pct": 28.0
+    },
+    "llama70b": {
+      "n_items": 200,
+      "thaana_local_loop_pct": 28.0,
+      "thaana_persistent_loop_pct": 5.0,
+      "thaana_cross_script_leak_pct": 1.5,
+      "romanized_local_loop_pct": 24.5,
+      "romanized_persistent_loop_pct": 12.0
+    },
+    "qwen72b": {
+      "n_items": 200,
+      "thaana_local_loop_pct": 78.5,
+      "thaana_persistent_loop_pct": 35.0,
+      "thaana_cross_script_leak_pct": 31.5,
+      "romanized_local_loop_pct": 31.5,
+      "romanized_persistent_loop_pct": 7.0
+    }
+  },
+  "human_iaa_reanalysis": {
+    "thaana_error_coding_n100": {
+      "n_items": 100,
+      "num_categories": 4,
+      "observed_agreement_pct": 72.0,
+      "cohen_pe_pct": 24.74,
+      "cohen_kappa": 0.628,
+      "brennan_prediger_kappa": 0.6267,
+      "gwet_ac1_pe_pct": 24.87,
+      "gwet_ac1": 0.6273,
+      "per_category": {
+        "morphological_fragmentation": {
+          "prevalence_pct": 21.0,
+          "binary_po_pct": 82.0,
+          "binary_cohen_kappa": 0.463,
+          "binary_gwet_ac1": 0.731
+        },
+        "repetition_loops": {
+          "prevalence_pct": 28.0,
+          "binary_po_pct": 92.0,
+          "binary_cohen_kappa": 0.803,
+          "binary_gwet_ac1": 0.866
+        },
+        "script_mixing": {
+          "prevalence_pct": 28.0,
+          "binary_po_pct": 92.0,
+          "binary_cohen_kappa": 0.803,
+          "binary_gwet_ac1": 0.866
+        },
+        "semantic_drift": {
+          "prevalence_pct": 23.0,
+          "binary_po_pct": 78.0,
+          "binary_cohen_kappa": 0.384,
+          "binary_gwet_ac1": 0.659
+        }
+      }
+    },
+    "romanized_eval_n50": {
+      "n_items": 50,
+      "num_categories": 5,
+      "observed_agreement_pct": 66.0,
+      "cohen_pe_pct": 32.0,
+      "cohen_kappa": 0.5,
+      "brennan_prediger_kappa": 0.575,
+      "gwet_ac1_pe_pct": 16.89,
+      "gwet_ac1": 0.5909,
+      "per_category": {
+        "particle_loops": {
+          "prevalence_pct": 40.0,
+          "binary_po_pct": 88.0,
+          "binary_cohen_kappa": 0.752,
+          "binary_gwet_ac1": 0.769
+        },
+        "code_switching": {
+          "prevalence_pct": 15.0,
+          "binary_po_pct": 86.0,
+          "binary_cohen_kappa": 0.451,
+          "binary_gwet_ac1": 0.812
+        },
+        "incoherent_hallucination": {
+          "prevalence_pct": 37.0,
+          "binary_po_pct": 74.0,
+          "binary_cohen_kappa": 0.443,
+          "binary_gwet_ac1": 0.513
+        },
+        "synonymy_register": {
+          "prevalence_pct": 7.0,
+          "binary_po_pct": 86.0,
+          "binary_cohen_kappa": -0.036,
+          "binary_gwet_ac1": 0.839
+        },
+        "fluent_translation": {
+          "prevalence_pct": 1.0,
+          "binary_po_pct": 98.0,
+          "binary_cohen_kappa": 0.0,
+          "binary_gwet_ac1": 0.98
+        }
+      }
+    }
+  }
+}

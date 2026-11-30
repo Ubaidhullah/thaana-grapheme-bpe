@@ -1,0 +1,92 @@
+{
+  "gemma3_270m_eval_only": {
+    "model_tag": "gemma3_270m",
+    "variant": "eval_only",
+    "dven_chrf_pp": 0.93,
+    "dven_bleu": 0.17,
+    "dven_loop_pct": 5.0,
+    "mcq_logprob_acc_pct": 32.4,
+    "mcq_gen_acc_pct": 25.4
+  },
+  "qwen3b_M0": {
+    "model_tag": "qwen3b",
+    "variant": "M0",
+    "dven_chrf_pp": 11.1,
+    "dven_bleu": 0.32,
+    "dven_loop_pct": 58.8,
+    "mcq_logprob_acc_pct": 50.0,
+    "mcq_gen_acc_pct": 30.0
+  },
+  "qwen3b_M5_stage2": {
+    "model_tag": "qwen3b",
+    "variant": "M5_stage2",
+    "dven_chrf_pp": 0.67,
+    "dven_bleu": 0.06,
+    "dven_loop_pct": 87.0,
+    "mcq_logprob_acc_pct": 50.4,
+    "mcq_gen_acc_pct": 33.2
+  },
+  "gemma2b_M0": {
+    "model_tag": "gemma2b",
+    "variant": "M0",
+    "dven_chrf_pp": 9.17,
+    "dven_bleu": 0.51,
+    "dven_loop_pct": 24.0,
+    "mcq_logprob_acc_pct": 46.2,
+    "mcq_gen_acc_pct": 32.8
+  },
+  "gemma2b_M5_stage2": {
+    "model_tag": "gemma2b",
+    "variant": "M5_stage2",
+    "dven_chrf_pp": 2.33,
+    "dven_bleu": 0.25,
+    "dven_loop_pct": 3.2,
+    "mcq_logprob_acc_pct": 47.0,
+    "mcq_gen_acc_pct": 42.0
+  },
+  "qwen3b_M5_SFT": {
+    "model_tag": "qwen3b",
+    "variant": "M5_SFT",
+    "dven_chrf_pp": 20.44,
+    "dven_bleu": 2.06,
+    "dven_loop_pct": 32.4,
+    "mcq_logprob_acc_pct": 52.8,
+    "mcq_gen_acc_pct": 23.2
+  },
+  "qwen3b_M2_SFT": {
+    "model_tag": "qwen3b",
+    "variant": "M2_SFT",
+    "dven_chrf_pp": 20.18,
+    "dven_bleu": 1.86,
+    "dven_loop_pct": 52.8,
+    "mcq_logprob_acc_pct": 37.8,
+    "mcq_gen_acc_pct": 25.4
+  },
+  "gemma2b_M5_SFT": {
+    "model_tag": "gemma2b",
+    "variant": "M5_SFT",
+    "dven_chrf_pp": 38.0,
+    "dven_bleu": 8.95,
+    "dven_loop_pct": 2.2,
+    "mcq_logprob_acc_pct": 55.8,
+    "mcq_gen_acc_pct": 54.4
+  },
+  "gemma2b_M0_SFT": {
+    "model_tag": "gemma2b",
+    "variant": "M0_SFT",
+    "dven_chrf_pp": 36.18,
+    "dven_bleu": 10.15,
+    "dven_loop_pct": 5.2,
+    "mcq_logprob_acc_pct": 48.4,
+    "mcq_gen_acc_pct": 50.4
+  },
+  "qwen3b_M0_SFT": {
+    "model_tag": "qwen3b",
+    "variant": "M0_SFT",
+    "dven_chrf_pp": 19.06,
+    "dven_bleu": 1.03,
+    "dven_loop_pct": 61.4,
+    "mcq_logprob_acc_pct": 46.2,
+    "mcq_gen_acc_pct": 13.4
+  }
+}

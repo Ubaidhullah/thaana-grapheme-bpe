@@ -1,0 +1,40 @@
+# ==============================================================================
+# AutoDL 24GB GPU Environment Configuration (Northwest B / Seetacloud)
+# High-speed NVMe Scratch Storage: /root/autodl-tmp
+# Mirrors: HF_ENDPOINT=https://hf-mirror.com & Tsinghua PyPI
+# ==============================================================================
+
+autodl_environment:
+  region: "China-Northwest-B (Seetacloud)"
+  timezone: "Asia/Shanghai (CST, UTC+8)"
+  gpu_target: "NVIDIA GeForce RTX 4090 (24GB VRAM)"
+  scratch_root: "/root/autodl-tmp"
+  project_root: "/root/autodl-tmp/dhivehi-bench-v2"
+  hf_home: "/root/autodl-tmp/hf_cache"
+  hf_endpoint: "https://hf-mirror.com"
+  pip_index_url: "https://pypi.tuna.tsinghua.edu.cn/simple"
+
+gpu_stage_pipeline:
+  stage_1_wp1_mink_audit:
+    script: "scripts/02_mink_contamination_audit.py"
+    config: "configs/wp1_corpus_dedup.yaml"
+    estimated_vram_gb: 7.5
+    estimated_minutes: 15
+  stage_2_wp2_mechanistic_probing:
+    script: "scripts/03_mechanistic_entropy_logitlens.py"
+    config: "configs/wp2_mechanistic.yaml"
+    estimated_vram_gb: 9.8
+    estimated_minutes: 90
+  stage_3_wp3_embedding_init_and_training:
+    init_script: "scripts/05_focus_tokalign_init.py"
+    train_script: "scripts/06_train_stage1_stage2.py"
+    config: "configs/wp3_vocab_graft.yaml"
+    estimated_vram_stage1_gb: 9.5
+    estimated_vram_stage2_gb: 16.5
+    estimated_hours: 14.0
+  stage_4_wp5_neural_e5_eval:
+    script: "scripts/08_multiref_norm_eval.py"
+    config: "configs/wp4_wp5_eval.yaml"
+    flags: "--run-neural-e5"
+    estimated_vram_gb: 4.2
+    estimated_minutes: 10

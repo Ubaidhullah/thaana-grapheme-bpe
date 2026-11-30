@@ -1,0 +1,294 @@
+{
+  "m2_truncation_audit": {
+    "Llama-3.1-70B-Instruct": {
+      "cap": 1024,
+      "max_pred_toks": 1024,
+      "max_gold_toks": 1773,
+      "hit_cap_n": 548,
+      "hit_cap_pct": 27.18,
+      "gold_over_cap_n": 6,
+      "all_2016": {
+        "n": 2016,
+        "chrf": 27.71,
+        "bleu": 1.01,
+        "loop_rate_pct": 2.63
+      },
+      "non_truncated": {
+        "n": 1466,
+        "chrf": 33.0,
+        "bleu": 1.62,
+        "loop_rate_pct": 0.0
+      },
+      "gold_le_512_toks": {
+        "n": 1763,
+        "chrf": 27.42,
+        "bleu": 0.99,
+        "loop_rate_pct": 2.44
+      },
+      "single_sentences": {
+        "n": 1812,
+        "chrf": 27.73,
+        "bleu": 0.86,
+        "loop_rate_pct": 2.43
+      }
+    },
+    "Qwen-2.5-72B-Instruct": {
+      "cap": 1024,
+      "max_pred_toks": 1032,
+      "max_gold_toks": 1663,
+      "hit_cap_n": 1448,
+      "hit_cap_pct": 71.83,
+      "gold_over_cap_n": 4,
+      "all_2016": {
+        "n": 2016,
+        "chrf": 9.42,
+        "bleu": 0.08,
+        "loop_rate_pct": 22.27
+      },
+      "non_truncated": {
+        "n": 568,
+        "chrf": 7.97,
+        "bleu": 0.68,
+        "loop_rate_pct": 0.53
+      },
+      "gold_le_512_toks": {
+        "n": 1818,
+        "chrf": 9.41,
+        "bleu": 0.09,
+        "loop_rate_pct": 21.12
+      },
+      "single_sentences": {
+        "n": 1812,
+        "chrf": 9.41,
+        "bleu": 0.06,
+        "loop_rate_pct": 22.35
+      }
+    },
+    "Gemma-4-31B-It": {
+      "cap": 8192,
+      "max_pred_toks": 5038,
+      "max_gold_toks": 952,
+      "hit_cap_n": 0,
+      "hit_cap_pct": 0.0,
+      "gold_over_cap_n": 0,
+      "all_2016": {
+        "n": 2016,
+        "chrf": 29.21,
+        "bleu": 1.01,
+        "loop_rate_pct": 5.7
+      },
+      "non_truncated": {
+        "n": 2016,
+        "chrf": 29.21,
+        "bleu": 1.01,
+        "loop_rate_pct": 5.7
+      },
+      "gold_le_512_toks": {
+        "n": 2008,
+        "chrf": 29.24,
+        "bleu": 1.01,
+        "loop_rate_pct": 5.68
+      },
+      "single_sentences": {
+        "n": 1812,
+        "chrf": 28.97,
+        "bleu": 0.87,
+        "loop_rate_pct": 5.74
+      }
+    }
+  },
+  "m5_domain_split_mt": {
+    "domain_counts": {
+      "Prose & Speeches": 67,
+      "Presidency News": 270,
+      "Constitution": 163
+    },
+    "models": {
+      "Gemma-2-2B M5-SFT (Proto B)": {
+        "All_500": {
+          "ref2": 42.62,
+          "dual": 43.36
+        },
+        "Constitution": {
+          "n": 163,
+          "ref2": 44.46,
+          "dual": 45.18
+        },
+        "Presidency News": {
+          "n": 270,
+          "ref2": 43.58,
+          "dual": 44.4
+        },
+        "Prose & Speeches": {
+          "n": 67,
+          "ref2": 33.54,
+          "dual": 33.88
+        }
+      },
+      "Gemma-2-2B M5-SFT (Proto A)": {
+        "All_500": {
+          "ref2": 40.97,
+          "dual": 41.82
+        },
+        "Constitution": {
+          "n": 163,
+          "ref2": 42.2,
+          "dual": 42.99
+        },
+        "Presidency News": {
+          "n": 270,
+          "ref2": 42.47,
+          "dual": 43.43
+        },
+        "Prose & Speeches": {
+          "n": 67,
+          "ref2": 30.94,
+          "dual": 31.31
+        }
+      },
+      "Qwen2.5-3B M5-SFT (Proto B)": {
+        "All_500": {
+          "ref2": 36.19,
+          "dual": 36.9
+        },
+        "Constitution": {
+          "n": 163,
+          "ref2": 38.53,
+          "dual": 39.2
+        },
+        "Presidency News": {
+          "n": 270,
+          "ref2": 36.4,
+          "dual": 37.17
+        },
+        "Prose & Speeches": {
+          "n": 67,
+          "ref2": 29.6,
+          "dual": 30.06
+        }
+      },
+      "Gemma-2-2B M0-SFT (Proto A)": {
+        "All_500": {
+          "ref2": 33.38,
+          "dual": 34.15
+        },
+        "Constitution": {
+          "n": 163,
+          "ref2": 36.48,
+          "dual": 37.09
+        },
+        "Presidency News": {
+          "n": 270,
+          "ref2": 33.15,
+          "dual": 34.04
+        },
+        "Prose & Speeches": {
+          "n": 67,
+          "ref2": 27.15,
+          "dual": 27.58
+        }
+      },
+      "Gemma-4-31B-It": {
+        "All_500": {
+          "ref2": 29.94,
+          "dual": 30.27
+        },
+        "Constitution": {
+          "n": 163,
+          "ref2": 28.5,
+          "dual": 28.87
+        },
+        "Presidency News": {
+          "n": 270,
+          "ref2": 31.38,
+          "dual": 31.67
+        },
+        "Prose & Speeches": {
+          "n": 67,
+          "ref2": 27.23,
+          "dual": 27.56
+        }
+      },
+      "Llama-3.1-70B-Instruct": {
+        "All_500": {
+          "ref2": 24.53,
+          "dual": 25.0
+        },
+        "Constitution": {
+          "n": 163,
+          "ref2": 22.9,
+          "dual": 23.61
+        },
+        "Presidency News": {
+          "n": 270,
+          "ref2": 26.61,
+          "dual": 27.04
+        },
+        "Prose & Speeches": {
+          "n": 67,
+          "ref2": 18.78,
+          "dual": 19.02
+        }
+      },
+      "Gemma-2-27B-It": {
+        "All_500": {
+          "ref2": 10.18,
+          "dual": 10.58
+        },
+        "Constitution": {
+          "n": 163,
+          "ref2": 8.2,
+          "dual": 8.65
+        },
+        "Presidency News": {
+          "n": 270,
+          "ref2": 12.29,
+          "dual": 12.71
+        },
+        "Prose & Speeches": {
+          "n": 67,
+          "ref2": 6.04,
+          "dual": 6.36
+        }
+      },
+      "Qwen-2.5-72B-Instruct": {
+        "All_500": {
+          "ref2": 6.99,
+          "dual": 7.39
+        },
+        "Constitution": {
+          "n": 163,
+          "ref2": 7.41,
+          "dual": 7.9
+        },
+        "Presidency News": {
+          "n": 270,
+          "ref2": 6.61,
+          "dual": 6.98
+        },
+        "Prose & Speeches": {
+          "n": 67,
+          "ref2": 7.73,
+          "dual": 8.11
+        }
+      }
+    }
+  },
+  "m6_qwen3_tokenizer": {
+    "model": "Qwen/Qwen3-8B",
+    "vocab_size": 151669,
+    "thaana_single_char_tokens": 8,
+    "thaana_multi_char_merges": 0,
+    "single_examples": [
+      "ޤ",
+      "ރ",
+      "ޥ",
+      "ބ",
+      "ވ",
+      "ސ",
+      "ދ",
+      "ހ"
+    ],
+    "multi_examples": []
+  }
+}

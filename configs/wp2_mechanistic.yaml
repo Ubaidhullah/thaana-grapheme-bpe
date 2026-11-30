@@ -1,0 +1,62 @@
+# ==============================================================================
+# WP2 Configuration: Mechanistic Interpretability of Byte-Fallback Collapse
+# Target Venue: ACM TALLIP (Manuscript ID TALLIP-26-0797 Resubmission)
+# Addresses: Reviewer 1 Criticism #2 (Formal proof of attention dilation & loop lock)
+# ==============================================================================
+
+experiment:
+  id: "wp2_mechanistic_probing"
+  seed: 42
+  batch_size: 1
+  max_vram_gb: 18.0
+  attn_implementation: "eager"  # Mandatory to extract full (B, H, T, T) attention matrices
+
+dataset:
+  benchmark_repo: "ubaidhullah05/dhivehi-bench"
+  config_name: "translation"
+  split: "train"
+  sample_size: 200
+  max_new_tokens: 256
+
+models:
+  - name: "Qwen2.5-3B-Instruct"
+    repo_id: "Qwen/Qwen2.5-3B-Instruct"
+    dtype: "bfloat16"
+    num_layers: 36
+    num_heads: 16
+  - name: "Llama-3.2-3B-Instruct"
+    repo_id: "unsloth/Llama-3.2-3B-Instruct"
+    dtype: "bfloat16"
+    num_layers: 28
+    num_heads: 24
+
+conditions:
+  condition_a_thaana_byte_fallback:
+    description: "Standard English->Dhivehi (Thaana script, UTF-8 3-byte fallback 0xDE 0x80+)"
+    system_prompt: "Translate the following English sentence into natural Dhivehi (Thaana script)."
+    expected_fertility_range: [14.5, 16.8]
+  condition_b_romanized_latin:
+    description: "Standard English->Dhivehi (Malé Official Latin transliteration)"
+    system_prompt: "Translate the following English sentence into Dhivehi using standard Malé Latin transliteration."
+    expected_fertility_range: [1.9, 2.4]
+  condition_c_thaana_grapheme_bpe:
+    description: "English->Dhivehi (Thaana script using WP3 grafted Thaana-GraphemeBPE checkpoint)"
+    checkpoint_path: "results/checkpoints/qwen25_3b_m5_stage2"
+    enabled_after_wp3: true
+    expected_fertility_range: [1.8, 2.3]
+
+mechanistic_metrics:
+  # 1. Normalized Layer-Wise Shannon Attention Entropy: \tilde{H}_t^{(l,h)} = H(A_t^{(l,h)}) / \log(t)
+  compute_normalized_attention_entropy: true
+  # 2. Sub-Character Periodic Attention Mass: fraction of attention on \Delta t \equiv 0 (mod 3)
+  compute_modulo3_periodic_mass: true
+  modulo_stride: 3
+  # 3. Layer-Wise Logit Lens: project hidden state h_t^{(l)} through final RMSNorm + lm_head
+  compute_logit_lens: true
+  window_before_loop_onset: 15  # Track 15 decoding steps prior to first repeated 4-gram
+
+outputs:
+  metrics_json: "results/wp2_mechanistic_metrics.json"
+  attention_heatmap_pdf: "results/figures/fig_attention_entropy_heatmap.pdf"
+  logit_lens_curve_pdf: "results/figures/fig_logit_lens_collapse.pdf"
+  summary_table_tex: "results/tables/tab_mechanistic_entropy.tex"

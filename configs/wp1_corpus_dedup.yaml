@@ -1,0 +1,103 @@
+# ==============================================================================
+# WP1 Configuration: Corpus Assembly, Strict Deduplication & Contamination Audit
+# Target Venue: ACM TALLIP (Manuscript ID TALLIP-26-0797 Resubmission)
+# Addresses: Reviewer 1 Criticism #5 (Pre-training contamination & LLM prompt bias)
+# ==============================================================================
+
+experiment:
+  id: "wp1_corpus_dedup_and_mink"
+  seed: 42
+  output_dir: "results"
+  cache_dir: "data/cache"
+  dry_run_limit: 1000
+
+corpus_sources:
+  # Public Hugging Face Dhivehi Corpora
+  huggingface:
+    - name: "fineweb2_div_thaa"
+      repo_id: "HuggingFaceFW/fineweb-2"
+      subset: "div_Thaa"
+      split: "train"
+      text_column: "text"
+      streaming: true
+      fallback_repo_id: "alakxender/fineweb2-div-thaa"
+    - name: "dhivehi_news_corpus"
+      repo_id: "alakxender/dhivehi-news-corpus"
+      split: "train"
+      text_column: "text"
+      streaming: true
+    - name: "wikipedia_div_thaa"
+      repo_id: "alakxender/wikipedia-div-thaa"
+      split: "train"
+      text_column: "text"
+      streaming: true
+    - name: "glot500_div_thaa"
+      repo_id: "alakxender/glot500-div-thaa"
+      split: "train"
+      text_column: "text"
+      streaming: true
+  # Local Unindexed Archival Corpus (MNU Saruna digitized via Viyavi OCR pipeline)
+  local_jsonl:
+    - name: "mnu_saruna_viyavi_ocr"
+      path: "data/saruna_ocr/*.jsonl"
+      text_field: "text"
+      required_for_clean_split: true
+
+orthographic_filtering:
+  unicode_normalization: "NFC"
+  thaana_block_start: 0x0780  # U+0780 (HA)
+  thaana_block_end: 0x07B1    # U+07B1 (NAA)
+  min_thaana_char_ratio: 0.70 # >= 70% non-whitespace chars must be in U+0780..U+07B1
+  min_line_chars: 25
+  strip_zero_width: false     # Keep raw text for corpus, normalize during matching
+
+benchmark_decontamination_firewall:
+  benchmark_repo: "ubaidhullah05/dhivehi-bench"
+  configs_to_protect:
+    - name: "mcq"
+      split: "train"
+      expected_rows: 2070
+      text_fields: ["question", "options", "answer", "explanation"]
+    - name: "squad"
+      split: "train"
+      expected_rows: 1134
+      text_fields: ["context", "question", "answer"]
+    - name: "translation"
+      split: "train"
+      expected_rows: 2016
+      text_fields: ["translation.dv", "translation.en"]
+  deduplication_rules:
+    exact_substring_match: true
+    minhash_ngram_size: 13
+    minhash_num_perm: 128
+    minhash_jaccard_threshold: 0.50
+    chrf_max_threshold: 70.0  # Purge any training paragraph with chrF > 70 against any benchmark item
+  audit_report_path: "results/wp1_dedup_report.json"
+  clean_corpus_output: "data/processed/dhivehi_clean_pretrain.jsonl"
+
+stratified_benchmark_tracks:
+  # Track A: Full Dhivehi-Bench v1.0 (N = 5,220) for backward compatibility
+  track_a_total_items: 5220
+  # Track B: 100% Human-Authored & Unindexed Archival Clean Split
+  track_b_output_dir: "data/processed/track_b_human_clean"
+
+mink_contamination_audit:
+  k_percent: 20.0  # Min-20% token log-probability (Shi et al., ICLR 2024)
+  models:
+    - name: "Qwen2.5-3B-Instruct"
+      repo_id: "Qwen/Qwen2.5-3B-Instruct"
+      dtype: "bfloat16"
+    - name: "Llama-3.2-3B-Instruct"
+      repo_id: "unsloth/Llama-3.2-3B-Instruct"
+      dtype: "bfloat16"
+    - name: "Gemma-2-2B-Instruct"
+      repo_id: "google/gemma-2-2b-it"
+      dtype: "bfloat16"
+  comparison_strata:
+    stratum_1: "constitutional_and_gov_translation" # Public web-indexed legal/gov sentences
+    stratum_2: "saruna_unindexed_archival_ocr"      # Offline MNU Saruna archival passages
+  sample_size_per_stratum: 200
+  outputs:
+    json_metrics: "results/wp1_mink_metrics.json"
+    latex_table: "results/tables/tab_contamination_mink.tex"
+    figure_pdf: "results/figures/fig_mink_contamination.pdf"

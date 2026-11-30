@@ -1,0 +1,129 @@
+{
+  "protocol_a_bootstrap": {
+    "gemma2b_M5_protoA_vs_Gemini38Pro_ref2": {
+      "n": 500,
+      "mean_a": 41.75,
+      "mean_b": 40.31,
+      "delta": 1.44,
+      "ci_95": [
+        -0.59,
+        3.58
+      ],
+      "p_raw": 0.177
+    },
+    "gemma2b_M5_protoA_vs_Gemma4_31B_ref2": {
+      "n": 500,
+      "mean_a": 41.75,
+      "mean_b": 35.65,
+      "delta": 6.1,
+      "ci_95": [
+        4.95,
+        7.36
+      ],
+      "p_raw": 0.001
+    },
+    "holm_18_key_p": {
+      "gemma2b_M5_protoB_vs_Gemini38Pro_ref2": 0.13,
+      "gemma2b_M5_protoB_vs_Gemma4_31B_ref2": 0.018
+    },
+    "holm_20_key_p": {
+      "gemma2b_M5_protoA_vs_Gemini38Pro_ref2": 0.885,
+      "gemma2b_M5_protoA_vs_Gemma4_31B_ref2": 0.02,
+      "gemma2b_M5_protoB_vs_Gemini38Pro_ref2": 0.156
+    }
+  },
+  "frontier_qa_aligned_446": {
+    "Gemma-4-31B-It": {
+      "n": 446,
+      "ref1_nf1": 69.59,
+      "ref2_nf1": 72.01,
+      "dual_nf1": 78.32
+    },
+    "Gemini-3.8-Pro": {
+      "n": 446,
+      "ref1_nf1": 13.18,
+      "ref2_nf1": 13.72,
+      "dual_nf1": 17.13
+    },
+    "Llama-3.1-70B-Instruct": {
+      "n": 446,
+      "ref1_nf1": 10.5,
+      "ref2_nf1": 6.19,
+      "dual_nf1": 12.75
+    },
+    "Qwen-2.5-72B-Instruct": {
+      "n": 446,
+      "ref1_nf1": 8.59,
+      "ref2_nf1": 3.09,
+      "dual_nf1": 9.56
+    },
+    "Gemma-2-27B-It": {
+      "n": 446,
+      "ref1_nf1": 5.56,
+      "ref2_nf1": 4.39,
+      "dual_nf1": 7.37
+    }
+  },
+  "bleed_breakdown": {
+    "gemma2b_M5_SFT_protoB_trans": {
+      "n": 500,
+      "any_non_thaana_pct": 5.6,
+      "latin_only_pct": 3.2,
+      "non_latin_foreign_script_pct": 2.4,
+      "heavy_gt10pct_non_thaana_pct": 0.2
+    },
+    "gemma2b_M0_SFT_protoB_trans": {
+      "n": 500,
+      "any_non_thaana_pct": 11.0,
+      "latin_only_pct": 6.8,
+      "non_latin_foreign_script_pct": 4.2,
+      "heavy_gt10pct_non_thaana_pct": 5.2
+    },
+    "qwen3b_M5_SFT_protoB_trans": {
+      "n": 500,
+      "any_non_thaana_pct": 4.6,
+      "latin_only_pct": 3.2,
+      "non_latin_foreign_script_pct": 1.4,
+      "heavy_gt10pct_non_thaana_pct": 0.0
+    }
+  },
+  "romanized_p_pos": {
+    "Particle Loops": {
+      "tp": 17,
+      "rater1_pos": 22,
+      "rater2_pos": 18,
+      "p_pos_pct": 85.0
+    },
+    "Code Switching": {
+      "tp": 4,
+      "rater1_pos": 8,
+      "rater2_pos": 7,
+      "p_pos_pct": 53.3
+    },
+    "Incoherent Hallucination": {
+      "tp": 12,
+      "rater1_pos": 18,
+      "rater2_pos": 19,
+      "p_pos_pct": 64.9
+    },
+    "Synonymy Register": {
+      "tp": 0,
+      "rater1_pos": 1,
+      "rater2_pos": 6,
+      "p_pos_pct": 0.0
+    },
+    "Fluent Translation": {
+      "tp": 0,
+      "rater1_pos": 1,
+      "rater2_pos": 0,
+      "p_pos_pct": 0.0
+    }
+  },
+  "sft_truncation_audit": {
+    "eval_max_new_tokens_matches": [
+      "max_new_tokens=128"
+    ],
+    "max_len_matches": []
+  },
+  "infinigram_saruna_hits": {}
+}

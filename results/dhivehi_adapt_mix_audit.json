@@ -1,0 +1,34 @@
+{
+  "benchmark_13grams": 101461,
+  "benchmark_trans_refs": 2016,
+  "benchmark_qa_texts": 2268,
+  "sources": {
+    "dhivehi-finetranslation": {
+      "candidates_scanned": 26221,
+      "dropped_gate_c": 218,
+      "dropped_gate_a_13gram": 3,
+      "dropped_gate_b_chrf70": 0,
+      "kept": 20000
+    },
+    "dhivehi-qa-dataset": {
+      "candidates_scanned": 9232,
+      "dropped_gate_c": 649,
+      "dropped_gate_a_13gram": 10,
+      "dropped_gate_b_chrf50_jacc40": 139,
+      "kept": 5000
+    },
+    "dhivehi-transliteration-pairs": {
+      "candidates_scanned": 8000,
+      "dropped_gate_c": 0,
+      "dropped_gate_a_13gram": 0,
+      "kept": 5000
+    },
+    "news_plus_saruna": {
+      "candidates_scanned": 21214,
+      "dropped_gate_c": 9214,
+      "dropped_gate_a_13gram": 0,
+      "kept": 10000
+    }
+  },
+  "total_samples": 40000
+}

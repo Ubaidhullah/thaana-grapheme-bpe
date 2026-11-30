@@ -1,0 +1,26 @@
+# Core Deep Learning & Hugging Face Ecosystem
+torch>=2.3.0
+transformers>=4.45.0
+datasets>=3.0.0
+tokenizers>=0.20.0
+accelerate>=0.34.0
+peft>=0.13.0
+bitsandbytes>=0.44.0
+huggingface_hub>=0.25.0
+
+# Deduplication, Tokenization & Cross-Lingual Alignment (WP1 & WP3)
+datasketch>=1.6.5
+fasttext-wheel>=0.9.2
+regex>=2024.5.15
+scipy>=1.13.0
+scikit-learn>=1.5.0
+
+# Evaluation, Statistical Testing & Plotting (WP2, WP4 & WP5)
+sacrebleu>=2.4.3
+sentence-transformers>=3.1.0
+numpy>=1.26.0
+pandas>=2.2.0
+pyyaml>=6.0.1
+matplotlib>=3.9.0
+seaborn>=0.13.2
+tqdm>=4.66.0

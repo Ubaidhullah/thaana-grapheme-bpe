@@ -1,0 +1,105 @@
+{
+  "orthographic_and_morphological_naturalness": [
+    {
+      "stratum": "Pure Human MNU \\textit{Saruna} Archive (Reference)",
+      "n_items": 2238,
+      "bigram_js_div_bits": 0.0,
+      "bigram_kl_div_nats": 0.0,
+      "mattr_50": 0.7725,
+      "suffix_cosine_sim": 1.0,
+      "suffix_distribution_pct": {
+        "އެވެ": 7.44,
+        "ގައި": 13.93,
+        "އަށް": 2.58,
+        "ގެ": 29.37,
+        "އަކީ": 0.66,
+        "ތައް": 4.2,
+        "ން": 41.81
+      }
+    },
+    {
+      "stratum": "\\textsc{Dhivehi-Bench} MCQ Prompts \\& Explanations",
+      "n_items": 2070,
+      "bigram_js_div_bits": 0.0235,
+      "bigram_kl_div_nats": 0.0695,
+      "mattr_50": 0.7669,
+      "suffix_cosine_sim": 0.9979,
+      "suffix_distribution_pct": {
+        "އެވެ": 4.42,
+        "ގައި": 14.91,
+        "އަށް": 2.49,
+        "ގެ": 30.68,
+        "އަކީ": 1.49,
+        "ތައް": 4.29,
+        "ން": 41.73
+      }
+    },
+    {
+      "stratum": "\\textsc{Dhivehi-Bench} Extractive QA Pairs",
+      "n_items": 1134,
+      "bigram_js_div_bits": 0.0289,
+      "bigram_kl_div_nats": 0.0867,
+      "mattr_50": 0.8457,
+      "suffix_cosine_sim": 0.9982,
+      "suffix_distribution_pct": {
+        "އެވެ": 6.77,
+        "ގައި": 13.03,
+        "އަށް": 2.39,
+        "ގެ": 30.93,
+        "އަކީ": 2.37,
+        "ތައް": 4.73,
+        "ން": 39.78
+      }
+    },
+    {
+      "stratum": "\\textsc{Dhivehi-Bench} Translation Target Corpus",
+      "n_items": 2016,
+      "bigram_js_div_bits": 0.0191,
+      "bigram_kl_div_nats": 0.0534,
+      "mattr_50": 0.8984,
+      "suffix_cosine_sim": 0.9937,
+      "suffix_distribution_pct": {
+        "އެވެ": 6.09,
+        "ގައި": 13.86,
+        "އަށް": 3.34,
+        "ގެ": 33.64,
+        "އަކީ": 0.49,
+        "ތައް": 4.71,
+        "ން": 37.87
+      }
+    }
+  ],
+  "mcq_control_vs_full_consistency": {
+    "Human Expert (Hussain Arif)": {
+      "control_100_acc": 90.0,
+      "full_2070_acc": null
+    },
+    "Gemma-4-31B-It": {
+      "control_100_acc": 81.31,
+      "full_2070_acc": 74.98
+    },
+    "Llama-3.1-70B-Instruct": {
+      "control_100_acc": 55.14,
+      "full_2070_acc": 49.95
+    },
+    "Qwen-2.5-72B-Instruct": {
+      "control_100_acc": 47.66,
+      "full_2070_acc": 49.42
+    },
+    "Gemma-2-27B-It": {
+      "control_100_acc": 36.45,
+      "full_2070_acc": 42.42
+    },
+    "Gemini-3.8-Pro": {
+      "control_100_acc": 92.0,
+      "full_2070_acc": 89.82
+    },
+    "Claude-3.5-Sonnet": {
+      "control_100_acc": 73.0,
+      "full_2070_acc": null
+    }
+  },
+  "pearson_r_mcq_control_vs_full": 0.9795,
+  "pearson_r_qa_control_vs_full": 0.9981,
+  "spearman_rho_rank_invariance": 1.0
+}

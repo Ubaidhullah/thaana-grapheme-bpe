@@ -1,0 +1,242 @@
+{
+  "table18_reconciliation": {
+    "Gemma-4-31B-It__Translation_EN_DV": {
+      "n": 2016,
+      "any_defect_pct": 91.07,
+      "type6_low_chrf_only_pct": 1.19,
+      "valid_adequate_pct": 7.74,
+      "struct_valid_types1to5_free_pct": 8.93,
+      "sum_check": 100.0
+    },
+    "Llama-3.1-70B-Instruct__Translation_EN_DV": {
+      "n": 2016,
+      "any_defect_pct": 34.13,
+      "type6_low_chrf_only_pct": 13.89,
+      "valid_adequate_pct": 51.98,
+      "struct_valid_types1to5_free_pct": 65.87,
+      "sum_check": 100.0
+    },
+    "Qwen-2.5-72B-Instruct__Translation_EN_DV": {
+      "n": 2016,
+      "any_defect_pct": 89.48,
+      "type6_low_chrf_only_pct": 9.87,
+      "valid_adequate_pct": 0.64,
+      "struct_valid_types1to5_free_pct": 10.52,
+      "sum_check": 99.99
+    },
+    "Gemma-2-27B-It__Translation_EN_DV": {
+      "n": 2016,
+      "any_defect_pct": 95.34,
+      "type6_low_chrf_only_pct": 3.22,
+      "valid_adequate_pct": 1.44,
+      "struct_valid_types1to5_free_pct": 4.66,
+      "sum_check": 100.0
+    },
+    "Gemma-4-31B-It__Extractive_QA": {
+      "n": 1125,
+      "any_defect_pct": 4.8,
+      "type6_low_chrf_only_pct": 12.98,
+      "valid_adequate_pct": 82.22,
+      "struct_valid_types1to5_free_pct": 95.2,
+      "sum_check": 100.0
+    },
+    "Llama-3.1-70B-Instruct__Extractive_QA": {
+      "n": 1125,
+      "any_defect_pct": 19.29,
+      "type6_low_chrf_only_pct": 55.2,
+      "valid_adequate_pct": 25.51,
+      "struct_valid_types1to5_free_pct": 80.71,
+      "sum_check": 100.0
+    },
+    "Qwen-2.5-72B-Instruct__Extractive_QA": {
+      "n": 1125,
+      "any_defect_pct": 36.53,
+      "type6_low_chrf_only_pct": 52.09,
+      "valid_adequate_pct": 11.38,
+      "struct_valid_types1to5_free_pct": 63.47,
+      "sum_check": 100.0
+    },
+    "Gemma-2-27B-It__Extractive_QA": {
+      "n": 1125,
+      "any_defect_pct": 14.49,
+      "type6_low_chrf_only_pct": 73.69,
+      "valid_adequate_pct": 11.82,
+      "struct_valid_types1to5_free_pct": 85.51,
+      "sum_check": 100.0
+    },
+    "Gemma-2-2B_M6_SFT_ProtoA__Translation_EN_DV": {
+      "n": 500,
+      "any_defect_pct": 29.2,
+      "type6_low_chrf_only_pct": 6.6,
+      "valid_adequate_pct": 64.2,
+      "struct_valid_types1to5_free_pct": 70.8,
+      "sum_check": 100.0
+    },
+    "Gemma-2-2B_M6_SFT_ProtoA__Extractive_QA": {
+      "n": 446,
+      "any_defect_pct": 13.9,
+      "type6_low_chrf_only_pct": 22.2,
+      "valid_adequate_pct": 63.9,
+      "struct_valid_types1to5_free_pct": 86.1,
+      "sum_check": 100.0
+    },
+    "Gemma-2-2B_M5_SFT_ProtoA__Translation_EN_DV": {
+      "n": 500,
+      "any_defect_pct": 27.0,
+      "type6_low_chrf_only_pct": 5.8,
+      "valid_adequate_pct": 67.2,
+      "struct_valid_types1to5_free_pct": 73.0,
+      "sum_check": 100.0
+    },
+    "Gemma-2-2B_M5_SFT_ProtoA__Extractive_QA": {
+      "n": 446,
+      "any_defect_pct": 11.21,
+      "type6_low_chrf_only_pct": 21.97,
+      "valid_adequate_pct": 66.82,
+      "struct_valid_types1to5_free_pct": 88.79,
+      "sum_check": 100.0
+    }
+  },
+  "mcq_m5_vs_m6_bootstrap": {
+    "logprob_acc": {
+      "n": 500,
+      "mean_a": 55.8,
+      "mean_b": 44.8,
+      "delta": 11.0,
+      "ci_95": [
+        5.2,
+        16.6
+      ],
+      "p_value": 0.0002
+    },
+    "gen_acc": {
+      "n": 500,
+      "mean_a": 54.4,
+      "mean_b": 37.8,
+      "delta": 16.6,
+      "ci_95": [
+        11.0,
+        22.2
+      ],
+      "p_value": 0.0001
+    }
+  },
+  "table27_m6_domain_split": {
+    "protoA": {
+      "all_ref2": 40.01,
+      "all_dual": 40.68,
+      "Constitution": {
+        "n": 163,
+        "ref2": 40.01,
+        "dual": 40.48
+      },
+      "Presidency News": {
+        "n": 270,
+        "ref2": 42.32,
+        "dual": 43.15
+      },
+      "Prose & Speeches": {
+        "n": 67,
+        "ref2": 29.23,
+        "dual": 29.58
+      },
+      "reweighted_ref2": 36.97,
+      "reweighted_dual": 37.57
+    },
+    "protoB": {
+      "all_ref2": 42.52,
+      "all_dual": 43.29,
+      "Constitution": {
+        "n": 163,
+        "ref2": 43.93,
+        "dual": 44.55
+      },
+      "Presidency News": {
+        "n": 270,
+        "ref2": 43.48,
+        "dual": 44.38
+      },
+      "Prose & Speeches": {
+        "n": 67,
+        "ref2": 34.54,
+        "dual": 35.01
+      },
+      "reweighted_ref2": 40.05,
+      "reweighted_dual": 40.76
+    }
+  },
+  "clustered_bootstrap_10k": {
+    "mt_m5_protoA_vs_gemma4_ref2_chrfpp": {
+      "n_items": 500,
+      "n_clusters": 7,
+      "corpus_a": 40.97,
+      "corpus_b": 29.94,
+      "delta": 11.03,
+      "ci_95": [
+        5.9,
+        12.84
+      ],
+      "p_value_percentile_inv": 0.0001
+    },
+    "mt_m5_protoA_vs_m6_protoA_ref2_chrfpp": {
+      "n_items": 500,
+      "n_clusters": 7,
+      "corpus_a": 40.97,
+      "corpus_b": 40.01,
+      "delta": 0.97,
+      "ci_95": [
+        0.03,
+        2.2
+      ],
+      "p_value_percentile_inv": 0.0332
+    },
+    "mt_m5_protoA_vs_m6_protoA_ref1_chrfpp": {
+      "n_items": 500,
+      "n_clusters": 7,
+      "corpus_a": 34.65,
+      "corpus_b": 33.67,
+      "delta": 0.98,
+      "ci_95": [
+        0.14,
+        2.04
+      ],
+      "p_value_percentile_inv": 0.0078
+    },
+    "qa_m5_protoA_vs_m6_protoA_ref2_normf1": {
+      "n_items": 446,
+      "n_clusters": 242,
+      "mean_a": 43.4,
+      "mean_b": 40.67,
+      "delta": 2.72,
+      "ci_95": [
+        0.05,
+        5.42
+      ],
+      "p_value_percentile_inv": 0.0466
+    },
+    "qa_m5_protoA_vs_m6_protoA_dual_normf1": {
+      "n_items": 446,
+      "n_clusters": 242,
+      "mean_a": 53.31,
+      "mean_b": 52.14,
+      "delta": 1.16,
+      "ci_95": [
+        -1.68,
+        3.98
+      ],
+      "p_value_percentile_inv": 0.4332
+    },
+    "qa_m5_protoA_vs_gemma4_dual_normf1": {
+      "n_items": 446,
+      "n_clusters": 242,
+      "mean_a": 53.31,
+      "mean_b": 78.32,
+      "delta": -25.02,
+      "ci_95": [
+        -29.1,
+        -21.0
+      ],
+      "p_value_percentile_inv": 0.0001
+    }
+  }
+}
