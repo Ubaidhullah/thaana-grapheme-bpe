@@ -5,7 +5,7 @@ ThaanaGrapheme / Dhivehi-Bench Tokenizer Verification Script
 Reproduces the Thaana Unicode vocabulary coverage and tokenization-tax analysis
 reported in Section 5.2 (Table 4).
 
-Repository: https://github.com/Ubaidhullah/thaanagrapheme
+Repository: https://github.com/Ubaidhullah/thaana-grapheme-bpe
 Hugging Face Dataset: https://huggingface.co/datasets/ubaidhullah05/dhivehi-bench
 
 Counting Criterion:
