@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-Dhivehi-Bench Tokenizer Verification Script
-===========================================
-This script reproduces the Tokenization Tax and Vocabulary Coverage analysis 
-reported in Section 4.2 (Table 2) of the paper:
-"Dhivehi-Bench: A Comprehensive Benchmark for Evaluating Large Language Models on the Maldivian Language"
+ThaanaGrapheme / Dhivehi-Bench Tokenizer Verification Script
+============================================================
+Reproduces the Thaana Unicode vocabulary coverage and tokenization-tax analysis
+reported in Section 5.2 (Table 4).
 
-Repository: https://github.com/Ubaidhullah/dhivehi-bench
+Repository: https://github.com/Ubaidhullah/thaanagrapheme
 Hugging Face Dataset: https://huggingface.co/datasets/ubaidhullah05/dhivehi-bench
 
 Counting Criterion:

@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import numpy as np
 
-OUT_DIR = Path("/Users/ubaidhullahhameed/projects/dhivehi-bench-v2/paper_v2")
+OUT_DIR = Path(__file__).resolve().parent.parent / "paper_v2"
 PREVIEW_DIR = Path("/tmp")
 
 # Okabe-Ito colorblind-safe academic palette (matching 18_generate_tallip_figures.py)

@@ -11,7 +11,7 @@ import unicodedata
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-ROOT = Path("/Users/ubaidhullahhameed/projects/dhivehi-bench-v2")
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def paired_bootstrap(a: List[float], b: List[float], n_boot: int = 1000, seed: int = 42) -> Dict:

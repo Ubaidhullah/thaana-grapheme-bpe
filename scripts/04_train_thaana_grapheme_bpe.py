@@ -6,7 +6,7 @@ Addresses Reviewer 1 Criticism #1 (Refinement 4):
      (U+0780..U+07A5, U+07B1) remains bound to its following Fili diacritic (U+07A6..U+07B0).
   2. Builds flat whole-word injection replicas (M1: +8,192 and +100,000 top words via add_tokens())
      and loads alakxender/bert-dhivehi-tokenizer-extended and alakxender/dhivehi-roberta-tokenizer-extended,
-     plus vanilla tokenizers (Qwen-2.5, Llama-3.1/3.2, Gemma-2/4).
+     plus vanilla tokenizers (Qwen2.5, Llama-3.1/3.2, Gemma-2/4).
   3. Evaluates Token Fertility, Bytes/Token, Continued-Word Rate (%), OOV Inflected Word Shatter Rate (%),
      and Orphaned Fili Token Rate (%) across all 5,220 items of Dhivehi-Bench.
 """
@@ -254,7 +254,7 @@ def main() -> None:
 
     results: List[Dict[str, Any]] = []
 
-    # 1. Vanilla Foundation Model Tokenizers (Llama-3.1/3.2, Qwen-2.5, Gemma-2/4)
+    # 1. Vanilla Foundation Model Tokenizers (Llama-3.1/3.2, Qwen2.5, Gemma-2/4)
     from transformers import AutoTokenizer
 
     # Llama-3.1/3.2 (0 Thaana tokens -> 100% UTF-8 byte fallback)
@@ -263,7 +263,7 @@ def main() -> None:
         "Llama-3.1 / 3.2 (Vanilla M0)", "Byte-Level BPE", "128,256 (+0 dv)", llama_byte_fn, eval_words
     ))
 
-    # Qwen-2.5 (8 single consonants, rest UTF-8 bytes)
+    # Qwen2.5 (8 single consonants, rest UTF-8 bytes)
     try:
         qwen_tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-7B", local_files_only=True)
         qwen_fn = wrap_hf_tokenizer(qwen_tok)
@@ -271,7 +271,7 @@ def main() -> None:
         qwen_chars = set("ހށނރބޅކއ")
         qwen_fn = lambda w: [c if c in qwen_chars else [f"<0x{b:02X}>" for b in c.encode("utf-8")] for c in w]
     results.append(evaluate_tokenizer_on_benchmark(
-        "Qwen-2.5 (Vanilla M0)", "Byte-Level BPE", "152,064 (+8 dv)", qwen_fn, eval_words
+        "Qwen2.5 (Vanilla M0)", "Byte-Level BPE", "152,064 (+8 dv)", qwen_fn, eval_words
     ))
 
     # Gemma-2 / Gemma-4 (43 single-char unigrams, 0 multi-char merges)

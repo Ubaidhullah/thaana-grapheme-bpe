@@ -20,7 +20,7 @@ from typing import Any, Dict, List
 import sacrebleu
 from transformers import AutoTokenizer
 
-ROOT = Path("/Users/ubaidhullahhameed/projects/dhivehi-bench-v2")
+ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "results" / "reviewer2_cpu_audits.json"
 
 

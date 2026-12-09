@@ -18,7 +18,7 @@ import subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path("/Users/ubaidhullahhameed/projects/dhivehi-bench-v2")
+ROOT = Path(__file__).resolve().parent.parent
 OUT_PDF = ROOT / "paper_v2" / "fig_pipeline.pdf"
 OUT_PNG = ROOT / "paper_v2" / "fig_pipeline_pdf_check.png"
 CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -337,7 +337,7 @@ def build_svg() -> str:
       <text x="880" y="366">&#8226; Adapted 2B&#8211;3B beats 27B&#8211;72B on EN&#8594;DV</text>
       <text x="880" y="381">&#8226; 6-class error taxonomy across 12,564 outputs</text>
       <text x="880" y="396">&#8226; Blind native human evaluation &amp; reliability audit</text>
-      <text x="880" y="415" font-size="8.4" font-weight="600" fill="#0F4D92">Holm-Bonferroni paired bootstrap (<tspan font-style="italic">p</tspan><tspan dy="2" font-size="6.8">adj</tspan><tspan dy="-2"> = 0.018)</tspan></text>
+      <text x="880" y="415" font-size="8.4" font-weight="600" fill="#0F4D92">Holm-Bonferroni paired bootstrap (<tspan font-style="italic">p</tspan><tspan dy="2" font-size="6.8">adj</tspan><tspan dy="-2"> = 0.0018)</tspan></text>
     </g>
   </g>
 

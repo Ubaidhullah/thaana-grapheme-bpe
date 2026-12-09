@@ -24,7 +24,7 @@
     },
     "holm_18_key_p": {
       "gemma2b_M5_protoB_vs_Gemini38Pro_ref2": 0.13,
-      "gemma2b_M5_protoB_vs_Gemma4_31B_ref2": 0.018
+      "gemma2b_M5_protoB_vs_Gemma4_31B_ref2": 0.0018
     },
     "holm_20_key_p": {
       "gemma2b_M5_protoA_vs_Gemini38Pro_ref2": 0.885,

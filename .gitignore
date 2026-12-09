@@ -8,9 +8,13 @@ __pycache__/
 
 # Local environments and secrets
 .env
+.env.*
+!.env.example
 .venv/
 venv/
 env/
+.licenses/
+v1_construction/
 
 # Archives, model weights, and generated run artifacts
 *.tar.gz

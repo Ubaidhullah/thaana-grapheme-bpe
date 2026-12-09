@@ -28,7 +28,7 @@ from playwright.sync_api import sync_playwright
 from tokenizers import Tokenizer
 from transformers import AutoTokenizer
 
-ROOT = Path("/Users/ubaidhullahhameed/projects/dhivehi-bench-v2")
+ROOT = Path(__file__).resolve().parent.parent
 OUT_PDF = ROOT / "paper_v2" / "fig_tokenization.pdf"
 OUT_PNG = ROOT / "paper_v2" / "fig_tokenization_preview.png"
 OUT_META = ROOT / "scripts" / "fig_tokenization_metadata.json"

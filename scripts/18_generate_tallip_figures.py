@@ -18,14 +18,14 @@ import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
-ROOT = Path("/Users/ubaidhullahhameed/projects/dhivehi-bench-v2")
+ROOT = Path(__file__).resolve().parent.parent
 AUDITS_JSON = ROOT / "results" / "stanford_review_cpu_audits.json"
 OUT_DIR = ROOT / "paper_v2"
 PREVIEW_DIR = Path("/tmp")
 
 # Okabe-Ito colorblind-safe academic palette
 C_BLUE = "#0072B2"       # Adapted M5-SFT / PUA-bound
-C_GREEN = "#009E73"      # Pareto optimum (Thaana-GraphemeBPE)
+C_GREEN = "#009E73"      # Pareto optimum (Thaana-MorphBPE)
 C_SKY = "#56B4E9"        # Secondary PUA algorithms
 C_ORANGE = "#E69F00"     # Adapted M0-SFT / Regex BPE
 C_VERMILION = "#D55E00"  # Byte fallback / orphaned fili warning
@@ -73,12 +73,6 @@ def draw_pill(ax, x, y, w, h, text, facecolor, edgecolor, textcolor="#111111",
 
 def build_fig_tokenizer_pareto(audits: dict):
     q7 = audits["Q7_intrinsic_tokenizer_ablation"]["tokenizers"]
-    for current_key, legacy_key in {
-        "Thaana-GraphemeBPE (PUA, +8k)": "Thaana-MorphBPE (PUA, +8k)",
-        "Thaana-GraphemeUnigram (PUA, +8k)": "Thaana-MorphUnigram (PUA, +8k)",
-    }.items():
-        if current_key not in q7 and legacy_key in q7:
-            q7[current_key] = q7[legacy_key]
 
     fig = plt.figure(figsize=(10.5, 4.15))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.05, 1.15], wspace=0.24)
@@ -216,19 +210,19 @@ def build_fig_tokenizer_pareto(audits: dict):
 
     pts = [
         (
-            "Thaana-GraphemeBPE (PUA, +8k)",
+            "Thaana-MorphBPE (PUA, +8k)",
             "Thaana-GraphemeBPE (PUA)\n(2.02x, 0.034%, 0% FB)",
-            C_GREEN, "*", 220, (14, 30), "left"
+            C_GREEN, "*", 220, (14, 38), "left"
         ),
         (
             "Grapheme-Aware WordPiece (PUA, +8k)",
             "WordPiece (PUA)\n(2.07x, 0.032%)",
-            C_BLUE, "D", 52, (48, -8), "left"
+            C_BLUE, "D", 52, (56, 13), "left"
         ),
         (
-            "Thaana-GraphemeUnigram (PUA, +8k)",
+            "Thaana-MorphUnigram (PUA, +8k)",
             "GraphemeUnigram (PUA)\n(2.08x, 0.034%)",
-            C_SKY, "s", 52, (42, -38), "left"
+            C_SKY, "s", 52, (48, -11), "left"
         ),
         (
             "SP-Unigram (Raw, +8k)",
@@ -345,7 +339,7 @@ def build_fig_dualref_results(audits: dict):
         ("Gemma-4-31B-It",              "Gemma-4-31B-It",        "frontier"),
         ("Llama-3.1-70B-Instruct",      "Llama-3.1-70B",         "frontier"),
         ("Gemma-2-27B-It",              "Gemma-2-27B-It",        "frontier"),
-        ("Qwen-2.5-72B-Instruct",       "Qwen-2.5-72B",          "frontier"),
+        ("Qwen-2.5-72B-Instruct",       "Qwen2.5-72B",          "frontier"),
     ]
 
     cat_colors = {
@@ -431,7 +425,7 @@ def build_fig_dualref_results(audits: dict):
                 va="center", ha="left", fontsize=6.9,
                 fontweight="bold" if row[3] == "m5" else "normal",
                 color=C_DARK,
-                bbox=dict(boxstyle="square,pad=0.08", facecolor="white", edgecolor="none", alpha=0.88),
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.8, alpha=0.85),
                 zorder=6
             )
 

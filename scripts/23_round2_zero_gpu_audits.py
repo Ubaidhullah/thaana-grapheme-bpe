@@ -30,7 +30,7 @@ import sacrebleu
 from tokenizers import Tokenizer
 from transformers import AutoTokenizer
 
-ROOT = pathlib.Path("/Users/ubaidhullahhameed/projects/dhivehi-bench-v2")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 spec13 = importlib.util.spec_from_file_location("s13", str(ROOT / "scripts/13_score_expanded_human_eval.py"))
